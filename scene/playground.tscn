@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cr0aeh2egnakk"]
+
+[ext_resource type="Script" uid="uid://x8gsqaksk7va" path="res://src/lib/level_bounds.gd" id="1_lj4ca"]
+[ext_resource type="PackedScene" uid="uid://ch7kf46ie1d6e" path="res://scene/player.tscn" id="2_ssnbu"]
+
+[node name="Playground" type="Node2D" unique_id=57314752]
+
+[node name="LevelBounds" type="Node2D" parent="." unique_id=407588206]
+z_index = 256
+script = ExtResource("1_lj4ca")
+metadata/_custom_type_script = "uid://x8gsqaksk7va"
+
+[node name="Player" parent="." unique_id=74542194 instance=ExtResource("2_ssnbu")]
+position = Vector2(320, 180)

@@ -1,0 +1,223 @@
+[gd_scene format=3 uid="uid://bq0s8i4yuqnpx"]
+
+[ext_resource type="Script" uid="uid://b0usmh83gprlh" path="res://src/lib/background_loader.gd" id="1_rtoou"]
+[ext_resource type="Script" uid="uid://3sj4wkdtggiy" path="res://src/sound.gd" id="2_st10w"]
+[ext_resource type="Script" uid="uid://bmdtg4hul0xcl" path="res://src/vfx.gd" id="3_1224e"]
+
+[sub_resource type="GDScript" id="GDScript_7k0g7"]
+resource_name = "Game"
+script/source = "extends Node
+
+const PLAYER_SCENE = preload(\"res://scene/player.tscn\")
+const CONFIG_PATH = \"user://Settings.cfg\"
+
+# Signal bus. Is it a pattern or an anti-pattern? Depends who you ask.
+@warning_ignore_start(\"unused_signal\")
+signal shake_camera(strength: float)
+signal input_hint_changed(hint: StringName)
+@warning_ignore_restore(\"unused_signal\")
+
+@export_file(\"*.tscn\") var title_screen: String
+@export var frame_delay_count := 2			# HACK: Address this overlap issue https://github.com/godotengine/godot/issues/61584 https://github.com/godotengine/godot/issues/18748
+
+@onready var vfx: VFX = $VFX
+@onready var sound: Sound = $Sound
+
+var player: CharacterBody2D = PLAYER_SCENE.instantiate()
+var database: Dictionary = {}
+
+func game_over() -> void:
+	get_tree().paused = true
+	var gom := load(\"res://scn/game_over_menu.tscn\").instantiate() as Node
+	get_tree().root.add_child(gom)
+
+func load(slot: int = 0) -> void:
+	var save_game := SaveGame.load(slot) as SaveGame
+	database = save_game.database
+	var health := player.find_child(\"Health\") as Health
+	health.data = database.player_health_data
+	transition_to_scene(save_game.scene_path, func(scn: Node) -> void: warp_player_to(database.player_pos, Vector2.ZERO, scn))
+	get_tree().paused = false
+
+func goto_title_screen() -> void:
+	if player.get_parent(): player.get_parent().remove_child(player)
+	get_tree().change_scene_to_file.call_deferred(title_screen)
+	get_tree().paused = false
+
+#region Player warp
+func warp_player_to(pos: Vector2, warp_mask := Vector2.ZERO, parent: Node = null) -> void:
+	var target_pos := (player.global_position - pos) * warp_mask
+	player.global_position = pos + target_pos
+	player.reset_physics_interpolation()
+	if parent: parent.add_child(player)
+
+func transition_to_scene(scene_name: String, cmp := Callable()) -> void:
+	vfx.clear()
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+	var player_collision_layer := player.collision_layer
+	player.collision_layer = 0
+	$Transition.fade_out()
+	$BackgroundLoader.load(scene_name, func(res: PackedScene) -> void:
+		var scn := res.instantiate()
+		var root := get_tree().root
+		var cs := get_tree().current_scene
+		root.remove_child(cs)
+		if player.get_parent(): player.get_parent().remove_child(player)
+		cs.free()
+		if cmp.is_valid(): cmp.call(scn)
+		root.add_child(scn)
+		get_tree().current_scene = scn
+		player.process_mode = Node.PROCESS_MODE_INHERIT
+		for t in frame_delay_count: await get_tree().process_frame
+		player.collision_layer = player_collision_layer
+		$Transition.fade_in()
+	)
+#endregion
+"
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_rtoou"]
+polyphony = 4
+
+[sub_resource type="GDScript" id="GDScript_st10w"]
+resource_name = "SFXPool"
+script/source = "extends Node
+
+var _index: int
+var _count: int
+
+func _ready() -> void:
+	for c in get_children():
+		var i := int(c.name)
+		if i != _count: push_error(\"Incorrect naming / ordering in pool at \", i, \" count \", _count)
+		_count += 1
+
+func play(stream: AudioStream, global_pos: Vector2) -> void:
+	var asp := get_child(_index) as AudioStreamPlayer2D
+	asp.stream = stream
+	asp.global_position = global_pos
+	asp.play()
+	_index = (_index + 1) % _count
+"
+
+[sub_resource type="GDScript" id="GDScript_ce6nb"]
+resource_name = "DebugMenu"
+script/source = "extends CanvasLayer
+
+func _ready() -> void:
+	visible = visible && OS.is_debug_build()
+
+# TODO: Move this to fade or delete it
+#func fade_screen(alpha_target: float) -> Signal:
+	#texture_rect.visible = true
+	#texture_rect.modulate.a = 1.0 - alpha_target
+	#var tween := create_tween()
+	#tween.tween_property(texture_rect, \"modulate:a\", alpha_target, 2.5)
+	#tween.tween_property(texture_rect, \"visible\", false, 0.0)
+	#return tween.finished
+"
+
+[sub_resource type="Theme" id="Theme_33cqm"]
+
+[sub_resource type="GDScript" id="GDScript_1224e"]
+resource_name = "Shake"
+script/source = "extends Button
+
+func _on_pressed() -> void:
+	Game.shake_camera.emit()
+"
+
+[sub_resource type="GDScript" id="GDScript_34iaf"]
+resource_name = "Test"
+script/source = "extends Button
+
+func _on_pressed() -> void:
+	Game.vfx.create_dust_effect(\"hit\", Game.player.position)
+"
+
+[sub_resource type="GDScript" id="GDScript_3rv37"]
+resource_name = "HitPS"
+script/source = "extends Button
+
+@export var particle_config: ParticleConfig
+
+func _on_pressed() -> void:
+	Game.vfx.create_particle_effect(Game.player.global_position, Vector2.RIGHT, particle_config)
+"
+
+[sub_resource type="Resource" id="Resource_33cqm"]
+metadata/__load_path__ = "res://ass/vfx/hit_ps_hearts.tres"
+
+[node name="Game" type="Node" unique_id=1306334215]
+process_mode = 3
+script = SubResource("GDScript_7k0g7")
+title_screen = "uid://j2parl1jc3fv"
+
+[node name="BackgroundLoader" type="Node" parent="." unique_id=1661168475]
+script = ExtResource("1_rtoou")
+
+[node name="Sound" type="Node" parent="." unique_id=1079152142]
+script = ExtResource("2_st10w")
+
+[node name="Music" type="AudioStreamPlayer" parent="Sound" unique_id=878974074]
+
+[node name="Music2" type="AudioStreamPlayer" parent="Sound" unique_id=163257854]
+
+[node name="UI" type="AudioStreamPlayer" parent="Sound" unique_id=366063359]
+stream = SubResource("AudioStreamPolyphonic_rtoou")
+
+[node name="SFXPool" type="Node" parent="Sound" unique_id=1478679744]
+script = SubResource("GDScript_st10w")
+
+[node name="0" type="AudioStreamPlayer2D" parent="Sound/SFXPool" unique_id=717118119]
+
+[node name="1" type="AudioStreamPlayer2D" parent="Sound/SFXPool" unique_id=1830747491]
+
+[node name="2" type="AudioStreamPlayer2D" parent="Sound/SFXPool" unique_id=773832334]
+
+[node name="3" type="AudioStreamPlayer2D" parent="Sound/SFXPool" unique_id=678945835]
+
+[node name="4" type="AudioStreamPlayer2D" parent="Sound/SFXPool" unique_id=1430143178]
+
+[node name="VFX" type="Node2D" parent="." unique_id=306826684]
+script = ExtResource("3_1224e")
+
+[node name="Debug" type="CanvasLayer" parent="." unique_id=1006276389]
+script = SubResource("GDScript_ce6nb")
+
+[node name="Control" type="Control" parent="Debug" unique_id=577385567]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_33cqm")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Debug/Control" unique_id=1021744416]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -142.0
+offset_bottom = 23.0
+grow_horizontal = 0
+
+[node name="Shake" type="Button" parent="Debug/Control/HBoxContainer" unique_id=1852642731]
+layout_mode = 2
+text = "Shake"
+script = SubResource("GDScript_1224e")
+
+[node name="Hit" type="Button" parent="Debug/Control/HBoxContainer" unique_id=770021409]
+layout_mode = 2
+text = "Hit"
+script = SubResource("GDScript_34iaf")
+
+[node name="HitPS" type="Button" parent="Debug/Control/HBoxContainer" unique_id=1914292432]
+layout_mode = 2
+text = "Hit PS"
+script = SubResource("GDScript_3rv37")
+particle_config = SubResource("Resource_33cqm")
+
+[connection signal="pressed" from="Debug/Control/HBoxContainer/Shake" to="Debug/Control/HBoxContainer/Shake" method="_on_pressed"]
+[connection signal="pressed" from="Debug/Control/HBoxContainer/Hit" to="Debug/Control/HBoxContainer/Hit" method="_on_pressed"]
+[connection signal="pressed" from="Debug/Control/HBoxContainer/HitPS" to="Debug/Control/HBoxContainer/HitPS" method="_on_pressed"]

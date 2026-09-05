@@ -3,16 +3,11 @@
 ## A Lovecraft themed platformer
 
 ### TODO
-- Restart in the light of what I have learned by following the Metroidvania Forge series on YouTube
-- Make the art folder be under source control but don't have it compiled into the project
-- Check if an embedded scene that is shared between 2 parent scenes can pass information between (player in 2 levels)
-- Scaffolding - Zelda LTTP alike
-- Arrange the various UI elements for use on the title screen and the player
-- Find a way to add the background to a number of scenes
-- Navigate between scenes
-- Multi-layer tile map with lighting
+- Finish transition and make it flexible subclass of scene
 
 ### Done
+- Scaffolding and Game global as well as lib copy from Metroidvania
+- Restart in the light of what I have learned by following the Metroidvania Forge series on YouTube
 - Try to use the new theme and see what that looks like. Does not look bad at all then, will use it from now on
 ### Oubliette
 
