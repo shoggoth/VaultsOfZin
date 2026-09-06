@@ -4,6 +4,7 @@
 
 ### TODO
 - Finish transition and make it flexible subclass of scene
+- Rename Transition to Portal and test
 
 ### Done
 - Scaffolding and Game global as well as lib copy from Metroidvania

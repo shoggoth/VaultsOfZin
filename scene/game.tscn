@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://b0usmh83gprlh" path="res://src/lib/background_loader.gd" id="1_rtoou"]
 [ext_resource type="Script" uid="uid://3sj4wkdtggiy" path="res://src/sound.gd" id="2_st10w"]
 [ext_resource type="Script" uid="uid://bmdtg4hul0xcl" path="res://src/vfx.gd" id="3_1224e"]
+[ext_resource type="Script" uid="uid://c3r6j67n00epg" path="res://src/transition.gd" id="4_xwcet"]
+[ext_resource type="FontFile" uid="uid://fqa1kvd2qdvr" path="res://assets/font/m5x7.ttf" id="5_p1ry8"]
 
 [sub_resource type="GDScript" id="GDScript_7k0g7"]
 resource_name = "Game"
@@ -67,10 +69,10 @@ func transition_to_scene(scene_name: String, cmp := Callable()) -> void:
 		if cmp.is_valid(): cmp.call(scn)
 		root.add_child(scn)
 		get_tree().current_scene = scn
+		$Transition.fade_in()
 		player.process_mode = Node.PROCESS_MODE_INHERIT
 		for t in frame_delay_count: await get_tree().process_frame
 		player.collision_layer = player_collision_layer
-		$Transition.fade_in()
 	)
 #endregion
 "
@@ -103,20 +105,26 @@ func play(stream: AudioStream, global_pos: Vector2) -> void:
 resource_name = "DebugMenu"
 script/source = "extends CanvasLayer
 
-func _ready() -> void:
-	visible = visible && OS.is_debug_build()
+var _dbg := OS.is_debug_build()
 
-# TODO: Move this to fade or delete it
-#func fade_screen(alpha_target: float) -> Signal:
-	#texture_rect.visible = true
-	#texture_rect.modulate.a = 1.0 - alpha_target
-	#var tween := create_tween()
-	#tween.tween_property(texture_rect, \"modulate:a\", alpha_target, 2.5)
-	#tween.tween_property(texture_rect, \"visible\", false, 0.0)
-	#return tween.finished
+func _ready() -> void:
+	visible = visible && _dbg
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _dbg && event is InputEventKey && event.is_pressed() && !event.is_echo():
+		match OS.get_keycode_string(event.key_label):
+			\"T\":
+				print(\"Transition\")
+				Game.transition_to_scene(\"res://scene/playground.tscn\")
+			\"Y\":
+				print(\"Yibber!!\")
+			_: return
+		get_viewport().set_input_as_handled()
 "
 
 [sub_resource type="Theme" id="Theme_33cqm"]
+default_font = ExtResource("5_p1ry8")
+default_font_size = 16
 
 [sub_resource type="GDScript" id="GDScript_1224e"]
 resource_name = "Shake"
@@ -181,7 +189,12 @@ script = SubResource("GDScript_st10w")
 [node name="VFX" type="Node2D" parent="." unique_id=306826684]
 script = ExtResource("3_1224e")
 
+[node name="Transition" type="CanvasLayer" parent="." unique_id=1196848138]
+script = ExtResource("4_xwcet")
+metadata/_custom_type_script = "uid://c3r6j67n00epg"
+
 [node name="Debug" type="CanvasLayer" parent="." unique_id=1006276389]
+visible = false
 script = SubResource("GDScript_ce6nb")
 
 [node name="Control" type="Control" parent="Debug" unique_id=577385567]
@@ -198,8 +211,8 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -142.0
-offset_bottom = 23.0
+offset_left = -106.0
+offset_bottom = 21.0
 grow_horizontal = 0
 
 [node name="Shake" type="Button" parent="Debug/Control/HBoxContainer" unique_id=1852642731]

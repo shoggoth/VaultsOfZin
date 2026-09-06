@@ -24,6 +24,68 @@ func _on_camera_shake(strength: float = 4.0) -> void:
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_4qnqm"]
 size = Vector2(16, 32)
 
+[sub_resource type="Animation" id="Animation_4qnqm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_xo3ru"]
+resource_name = "idle"
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -1.5707963267948966, 1.5707963267948966, 2.356194490192345, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.083333336, 0.16666667, 0.2276908, 0.30470484, 0.5845552, 0.841367),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 0, 0, 0, 0, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hjaqi"]
+_data = {
+&"RESET": SubResource("Animation_4qnqm"),
+&"idle": SubResource("Animation_xo3ru")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=74542194]
 metadata/db = {}
 
@@ -32,3 +94,7 @@ script = SubResource("GDScript_4rfs3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1255164844]
 texture = SubResource("PlaceholderTexture2D_4qnqm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D" unique_id=784835339]
+libraries/ = SubResource("AnimationLibrary_hjaqi")
+autoplay = &"idle"
