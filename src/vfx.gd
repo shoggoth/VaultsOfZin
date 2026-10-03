@@ -14,7 +14,7 @@ func create_sprite_effect(animation_name: String, pos: Vector2) -> Node2D:
 
 func create_particle_effect(pos: Vector2, direction: Vector2, config: ParticleConfig = null) -> GPUParticles2D:
 	#var hit_ps: GPUParticles2D = HIT_PS.instantiate()
-	var hit_ps := GPUParticles2D.new()
+	var hit_ps := GPUParticles2D.new() # TODO: Placeholder for compilation
 	hit_ps.position = pos
 	hit_ps.process_material.direction = Vector3(direction.x, direction.y, 0.0)
 	if config:

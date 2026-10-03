@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://d3100udtcxrdq"]
+
+[ext_resource type="Texture2D" uid="uid://rfe3fqqv8xny" path="res://assets/gfx/player.png" id="1_s6o33"]
+
+[sub_resource type="GDScript" id="GDScript_yotgl"]
+resource_name = "PlayerSpawn"
+script/source = "extends Node2D
+
+enum AddNode { PARENT, ROOT }
+
+@export var add_to_node: AddNode
+
+func _ready() -> void:
+	(func(player: CharacterBody2D) -> void:
+		if !player.get_parent():
+			player.global_position = global_position
+			match add_to_node:
+				AddNode.ROOT:
+					get_tree().root.add_child.call_deferred(player)
+				AddNode.PARENT:
+					get_parent().add_child.call_deferred(player)
+	).call_deferred(Game.player)
+	queue_free()
+"
+
+[node name="PlayerSpawn" type="Node2D" unique_id=66804046]
+script = SubResource("GDScript_yotgl")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1039061029]
+modulate = Color(0, 1, 0.20784314, 0.6313726)
+texture = ExtResource("1_s6o33")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 32)

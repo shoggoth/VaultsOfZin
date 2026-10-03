@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bmdtg4hul0xcl" path="res://src/vfx.gd" id="3_1224e"]
 [ext_resource type="Script" uid="uid://c3r6j67n00epg" path="res://src/transition.gd" id="4_xwcet"]
 [ext_resource type="FontFile" uid="uid://fqa1kvd2qdvr" path="res://assets/font/m5x7.ttf" id="5_p1ry8"]
+[ext_resource type="Script" uid="uid://8odujlc0w87a" path="res://src/vfx_particle_conf.gd" id="6_xlg7c"]
 
 [sub_resource type="GDScript" id="GDScript_7k0g7"]
 resource_name = "Game"
@@ -117,14 +118,20 @@ func _unhandled_input(event: InputEvent) -> void:
 				print(\"Transition\")
 				Game.transition_to_scene(\"res://scene/playground.tscn\")
 			\"Y\":
-				print(\"Yibber!!\")
+				$Console.visible = !$Console.visible
 			_: return
 		get_viewport().set_input_as_handled()
 "
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xlg7c"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qpk70"]
+
 [sub_resource type="Theme" id="Theme_33cqm"]
 default_font = ExtResource("5_p1ry8")
 default_font_size = 16
+LineEdit/styles/focus = SubResource("StyleBoxEmpty_xlg7c")
+LineEdit/styles/normal = SubResource("StyleBoxEmpty_qpk70")
 
 [sub_resource type="GDScript" id="GDScript_1224e"]
 resource_name = "Shake"
@@ -152,8 +159,34 @@ func _on_pressed() -> void:
 	Game.vfx.create_particle_effect(Game.player.global_position, Vector2.RIGHT, particle_config)
 "
 
-[sub_resource type="Resource" id="Resource_33cqm"]
-metadata/__load_path__ = "res://ass/vfx/hit_ps_hearts.tres"
+[sub_resource type="Resource" id="Resource_mibv4"]
+script = ExtResource("6_xlg7c")
+metadata/_custom_type_script = "uid://8odujlc0w87a"
+
+[sub_resource type="GDScript" id="GDScript_qpk70"]
+resource_name = "Console"
+script/source = "extends VBoxContainer
+
+@onready var rich_text_label: RichTextLabel = $RichTextLabel
+@onready var line_edit: LineEdit = $LineEdit
+
+var expression := Expression.new()
+
+func _ready() -> void:
+	line_edit.keep_editing_on_text_submit = true
+	line_edit.text_submitted.connect(self._on_text_submitted)
+
+func _on_text_submitted(command: String) -> void:
+	var error := expression.parse(command)
+	if error != OK:
+		print(expression.get_error_text())
+		return
+	var result: Variant = expression.execute()
+	if !expression.has_execute_failed():
+		rich_text_label.newline()
+		rich_text_label.append_text(str(rich_text_label.get_line_count()) + \"> \" + command + \" : \" + str(result))
+		line_edit.clear()
+"
 
 [node name="Game" type="Node" unique_id=1306334215]
 process_mode = 3
@@ -194,7 +227,6 @@ script = ExtResource("4_xwcet")
 metadata/_custom_type_script = "uid://c3r6j67n00epg"
 
 [node name="Debug" type="CanvasLayer" parent="." unique_id=1006276389]
-visible = false
 script = SubResource("GDScript_ce6nb")
 
 [node name="Control" type="Control" parent="Debug" unique_id=577385567]
@@ -206,7 +238,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_33cqm")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Debug/Control" unique_id=1021744416]
+[node name="Buttons" type="HBoxContainer" parent="Debug/Control" unique_id=1021744416]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -215,22 +247,51 @@ offset_left = -106.0
 offset_bottom = 21.0
 grow_horizontal = 0
 
-[node name="Shake" type="Button" parent="Debug/Control/HBoxContainer" unique_id=1852642731]
+[node name="Shake" type="Button" parent="Debug/Control/Buttons" unique_id=1852642731]
 layout_mode = 2
 text = "Shake"
 script = SubResource("GDScript_1224e")
 
-[node name="Hit" type="Button" parent="Debug/Control/HBoxContainer" unique_id=770021409]
+[node name="Hit" type="Button" parent="Debug/Control/Buttons" unique_id=770021409]
 layout_mode = 2
 text = "Hit"
 script = SubResource("GDScript_34iaf")
 
-[node name="HitPS" type="Button" parent="Debug/Control/HBoxContainer" unique_id=1914292432]
+[node name="HitPS" type="Button" parent="Debug/Control/Buttons" unique_id=1914292432]
 layout_mode = 2
 text = "Hit PS"
 script = SubResource("GDScript_3rv37")
-particle_config = SubResource("Resource_33cqm")
+particle_config = SubResource("Resource_mibv4")
 
-[connection signal="pressed" from="Debug/Control/HBoxContainer/Shake" to="Debug/Control/HBoxContainer/Shake" method="_on_pressed"]
-[connection signal="pressed" from="Debug/Control/HBoxContainer/Hit" to="Debug/Control/HBoxContainer/Hit" method="_on_pressed"]
-[connection signal="pressed" from="Debug/Control/HBoxContainer/HitPS" to="Debug/Control/HBoxContainer/HitPS" method="_on_pressed"]
+[node name="Console" type="VBoxContainer" parent="Debug/Control" unique_id=1309810772]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+grow_horizontal = 2
+grow_vertical = 0
+script = SubResource("GDScript_qpk70")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Debug/Control/Console" unique_id=999687069]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+vertical_alignment = 2
+
+[node name="LineEdit" type="LineEdit" parent="Debug/Control/Console" unique_id=2113013962]
+layout_mode = 2
+placeholder_text = "Console ready"
+context_menu_enabled = false
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+selecting_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+virtual_keyboard_enabled = false
+
+[connection signal="pressed" from="Debug/Control/Buttons/Shake" to="Debug/Control/Buttons/Shake" method="_on_pressed"]
+[connection signal="pressed" from="Debug/Control/Buttons/Hit" to="Debug/Control/Buttons/Hit" method="_on_pressed"]
+[connection signal="pressed" from="Debug/Control/Buttons/HitPS" to="Debug/Control/Buttons/HitPS" method="_on_pressed"]

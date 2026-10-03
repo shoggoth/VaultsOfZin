@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://ch7kf46ie1d6e"]
 
+[ext_resource type="Texture2D" uid="uid://rfe3fqqv8xny" path="res://assets/gfx/player.png" id="1_xo3ru"]
+[ext_resource type="Script" uid="uid://c2r6fkkwfn72n" path="res://src/lib/platform_move.gd" id="2_hjaqi"]
+
 [sub_resource type="GDScript" id="GDScript_4rfs3"]
 script/source = "extends Camera2D
 # TODO: reset_smoothing on scene transition https://www.youtube.com/watch?v=ZvvdWRqcwmE
@@ -20,9 +23,6 @@ func _process(delta: float) -> void:
 func _on_camera_shake(strength: float = 4.0) -> void:
 	_ss = min(_ss + strength, max_shake)
 "
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_4qnqm"]
-size = Vector2(16, 32)
 
 [sub_resource type="Animation" id="Animation_4qnqm"]
 length = 0.001
@@ -86,6 +86,10 @@ _data = {
 &"idle": SubResource("Animation_xo3ru")
 }
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4rfs3"]
+radius = 4.0
+height = 32.0
+
 [node name="Player" type="CharacterBody2D" unique_id=74542194]
 metadata/db = {}
 
@@ -93,8 +97,18 @@ metadata/db = {}
 script = SubResource("GDScript_4rfs3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1255164844]
-texture = SubResource("PlaceholderTexture2D_4qnqm")
+texture = ExtResource("1_xo3ru")
+offset = Vector2(0, -16)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D" unique_id=784835339]
 libraries/ = SubResource("AnimationLibrary_hjaqi")
 autoplay = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=346589996]
+position = Vector2(0, -16)
+shape = SubResource("CapsuleShape2D_4rfs3")
+
+[node name="Move" type="Node" parent="." unique_id=642796548 node_paths=PackedStringArray("body")]
+script = ExtResource("2_hjaqi")
+body = NodePath("..")
+metadata/_custom_type_script = "uid://c2r6fkkwfn72n"
