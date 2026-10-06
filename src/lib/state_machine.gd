@@ -8,7 +8,7 @@ signal state_changed(from: State, to: State)
 
 var parent: Node
 
-func _ready():
+func _ready() -> void:
 	parent = get_parent()
 	if connect_child_entry: connect("child_entered_tree", _on_child_entered_tree)
 	for child in get_children(): _on_child_entered_tree(child)
@@ -24,19 +24,19 @@ func enter_state(state: State, params := {}) -> bool:
 	if state && state.enter_from(current_state, params):
 		state_changed.emit(current_state, state)
 		if debug: print_debug(current_state.name, " -> ", state.name)
-		(func(): state.process_mode = Node.PROCESS_MODE_INHERIT).call_deferred()
+		(func() -> void: state.process_mode = Node.PROCESS_MODE_INHERIT).call_deferred()
 		current_state = state
 		return true
 	return false
 
 func enter_state_named(state_name: String, params := {}) -> bool:
-	var state = get_state(state_name)
+	var state := get_state(state_name)
 	return false if !state else enter_state(state, params)
 
 func can_enter_state(state: State) -> bool:
 	return state.is_enabled() && (!current_state || current_state.valid_transitions.has("*") || current_state.valid_transitions.has(state.name))
 
-func _on_child_entered_tree(child: Node):
+func _on_child_entered_tree(child: Node) -> void:
 	if child is State:
 		child.sm = self
 		if child == current_state:

@@ -5,22 +5,22 @@ signal jump_fall_frame(value: float)
 
 @export var body: CharacterBody2D
 @export_group("Running")
-@export var max_speed := 90.0
-@export var acceleration := 900.0
-@export var air_multiplier := 0.0
+@export var max_speed := 90.0			## Maximum allowed run speed
+@export var acceleration := 900.0		## Acceleration rate
+@export var air_multiplier := 0.0		## How much movement is allowed while in the air (jumping / falling). Multiplier max_speed.
 @export_group("Jumping")
-@export var max_jumps := 1
-@export var jump_velocity := 320.0
-@export var jump_x_boost := 0.0
-@export var jump_gravity := 1.0
+@export var max_jumps := 1				## Number of jumps allowed (TODO: Document zero value)
+@export var jump_speed := 320.0			## Jump speed on -Y axis (positive value is up)
+@export var jump_x_boost := 0.0			## X speed boost (TODO: For first jump only?)
+@export var jump_gravity := 1.0			## Jump gravity multiplied by get_gravity() value
 @export var jump_buffer_time := 0.0
 @export_range(0.0, 1.0) var jump_height_multiplier := 1.0
 @export_group("Falling")
-@export var terminal_velocity := 240.0
-@export var fall_gravity := 1.0
-@export var coyote_time := 0.0
+@export var terminal_velocity := 240.0	## Terminal velocity while falling
+@export var fall_gravity := 1.0			## Fall gravity multiplied by get_gravity() value
+@export var coyote_time := 0.0			## Time jump is still available after falling
 @export_group("Dashing")
-@export var dash_speed := 90.0
+@export var dash_speed := 90.0			## No-acceleration dash speed
 
 var direction := 0.0
 var jump_wanted := false
@@ -32,7 +32,7 @@ func _physics_process(delta: float) -> void:
 	jump_buffer = jump_buffer_time if jump_wanted else jump_buffer - delta
 	# For combined, velocity dependant jump / fall animations
 	if body.velocity.y:
-		var frame := remap(body.velocity.y, -jump_velocity, 0, 0, 0.5) if body.velocity.y < 0 else remap(body.velocity.y, 0, terminal_velocity, 0.5, 1.0)
+		var frame := remap(body.velocity.y, -jump_speed, 0, 0, 0.5) if body.velocity.y < 0 else remap(body.velocity.y, 0, terminal_velocity, 0.5, 1.0)
 		jump_fall_frame.emit(frame)
 
 #region Movement
@@ -46,7 +46,7 @@ func jump(x_boost := 0.0, reset_jump_count := true) -> void:
 	jump_count = 1 if reset_jump_count else jump_count + 1
 	jump_buffer = 0.0
 	if jump_count > max_jumps: return
-	body.velocity.y = -jump_velocity
+	body.velocity.y = -jump_speed
 	body.velocity.x += x_boost * max_speed * jump_x_boost
 
 func dash(delta: float, dash_direction := Vector2(direction, 0.0)) -> bool:

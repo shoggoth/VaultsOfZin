@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ch7kf46ie1d6e"]
 
 [ext_resource type="Texture2D" uid="uid://rfe3fqqv8xny" path="res://assets/gfx/player.png" id="1_xo3ru"]
-[ext_resource type="Script" uid="uid://c2r6fkkwfn72n" path="res://src/lib/platform_move.gd" id="2_hjaqi"]
+[ext_resource type="Script" uid="uid://vfq17mfkilj" path="res://src/lib/state_machine.gd" id="2_hjaqi"]
 
 [sub_resource type="GDScript" id="GDScript_4rfs3"]
 script/source = "extends Camera2D
@@ -90,6 +90,94 @@ _data = {
 radius = 4.0
 height = 32.0
 
+[sub_resource type="GDScript" id="GDScript_mibv4"]
+resource_name = "Move"
+script/source = "extends PlatformMovement
+
+@export var debug_jumps := false
+
+var jump_button_held := false:
+	get: return Input.is_action_pressed(\"jump\")
+var crouch_button_held := false:
+	get: return Input.is_action_pressed(\"down\")
+var dash_button_held := false:
+	get: return Input.is_action_pressed(\"dash\")
+
+func _ready() -> void:
+	if debug_jumps:
+		for sm: StateMachine in get_children().filter(func(n: Node) -> bool: return n is StateMachine):
+			sm.state_changed.connect(_on_pm_state_changed)
+
+func _physics_process(delta: float) -> void:
+	direction = Input.get_axis(\"left\", \"right\")
+	jump_wanted = Input.is_action_just_pressed(\"jump\")
+	super._physics_process(delta)
+
+func _on_pm_state_changed(from: State, to: State) -> void:
+	if OS.is_debug_build() && debug_jumps: draw_debug_markers(from.name, to.name)
+
+#region Debugging
+func draw_debug_markers(from: String, to: String) -> void:
+	var place_debug_marker := func(colour: Color) -> void:
+		var dm := DebugMarker2D.new()
+		dm.line_width = 2.0
+		dm.modulate = colour
+		dm.global_position = body.global_position
+		get_tree().root.add_child(dm)
+		get_tree().create_timer(3.0).timeout.connect(func() -> void: dm.queue_free())
+
+	match to:
+		\"Jump\":
+			place_debug_marker.bind(Color.GREEN).call()
+		\"Fall\":
+			place_debug_marker.bind(Color.ORANGE).call()
+		\"Run\", \"Idle\":
+			if from == \"Fall\": place_debug_marker.bind(Color.RED).call()
+#endregion
+"
+
+[sub_resource type="GDScript" id="GDScript_1r3l3"]
+resource_name = "Idle"
+script/source = "extends State
+
+func enter_from(from: State, params: Dictionary) -> bool:
+	assert((sm.parent as PlatformMovement) && (sm.parent.body as CharacterBody2D), \"Invalid location in graph\")
+	return super.enter_from(from, params)
+
+func _physics_process(delta: float) -> void:
+	var move: PlatformMovement = sm.parent as PlatformMovement
+	var x := move.move(delta)
+	if move.body.is_on_floor():
+		if move.jump_wanted: sm.enter_state_named(\"Jump\")
+		elif move.crouch_button_held: sm.enter_state_named(\"Crouch\")
+		elif x: sm.enter_state_named(\"Run\")
+	else: sm.enter_state_named(\"Fall\")
+"
+
+[sub_resource type="GDScript" id="GDScript_sfqxb"]
+resource_name = "Fall"
+script/source = "extends State
+
+var _ct: float		# Timer for the coyote time comparison
+
+func enter_from(from: State, params: Dictionary) -> bool:
+	var move: PlatformMovement = sm.parent as PlatformMovement
+	move.body.velocity.y *= move.fall_gravity		# Remove the velocity slop
+	_ct = 0.0 if from && from.name == \"Run\" else move.coyote_time
+	return super.enter_from(from, params)
+
+func _process(delta: float) -> void:
+	_ct += delta
+
+func _physics_process(delta: float) -> void:
+	var move: PlatformMovement = sm.parent as PlatformMovement
+	var x := move.move(delta, true)
+	if move.body.is_on_floor():
+		Game.vfx.create_dust_effect(\"land\", move.body.position)
+		sm.enter_state_named(\"Jump\" if move.jump_buffer > 0.0 else \"Run\" if x else \"Idle\")
+	elif _ct < move.coyote_time && move.jump_wanted: sm.enter_state_named(\"Jump\")
+"
+
 [node name="Player" type="CharacterBody2D" unique_id=74542194]
 metadata/db = {}
 
@@ -109,6 +197,22 @@ position = Vector2(0, -16)
 shape = SubResource("CapsuleShape2D_4rfs3")
 
 [node name="Move" type="Node" parent="." unique_id=642796548 node_paths=PackedStringArray("body")]
-script = ExtResource("2_hjaqi")
+script = SubResource("GDScript_mibv4")
+debug_jumps = true
 body = NodePath("..")
+air_multiplier = 1.0
+fall_gravity = 0.0
 metadata/_custom_type_script = "uid://c2r6fkkwfn72n"
+
+[node name="StateMachine" type="Node" parent="Move" unique_id=441565928 node_paths=PackedStringArray("current_state")]
+script = ExtResource("2_hjaqi")
+current_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://vfq17mfkilj"
+
+[node name="Idle" type="Node" parent="Move/StateMachine" unique_id=730907503]
+script = SubResource("GDScript_1r3l3")
+metadata/_custom_type_script = "uid://e6u0cmgovrff"
+
+[node name="Fall" type="Node" parent="Move/StateMachine" unique_id=1694315682]
+script = SubResource("GDScript_sfqxb")
+metadata/_custom_type_script = "uid://e6u0cmgovrff"
