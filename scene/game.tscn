@@ -227,6 +227,7 @@ script = ExtResource("4_xwcet")
 metadata/_custom_type_script = "uid://c3r6j67n00epg"
 
 [node name="Debug" type="CanvasLayer" parent="." unique_id=1006276389]
+visible = false
 script = SubResource("GDScript_ce6nb")
 
 [node name="Control" type="Control" parent="Debug" unique_id=577385567]

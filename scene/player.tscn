@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ch7kf46ie1d6e"]
 
 [ext_resource type="Texture2D" uid="uid://rfe3fqqv8xny" path="res://assets/gfx/player.png" id="1_xo3ru"]
+[ext_resource type="Script" uid="uid://b4o6dmaf270fr" path="res://src/def_character.gd" id="2_fvtld"]
 [ext_resource type="Script" uid="uid://vfq17mfkilj" path="res://src/lib/state_machine.gd" id="2_hjaqi"]
 
 [sub_resource type="GDScript" id="GDScript_4rfs3"]
@@ -94,23 +95,19 @@ height = 32.0
 resource_name = "Move"
 script/source = "extends PlatformMovement
 
+@export var character_def: CharacterDef
 @export var debug_jumps := false
 
-var jump_button_held := false:
-	get: return Input.is_action_pressed(\"jump\")
-var crouch_button_held := false:
-	get: return Input.is_action_pressed(\"down\")
-var dash_button_held := false:
-	get: return Input.is_action_pressed(\"dash\")
-
 func _ready() -> void:
+	character_def.setup_move(self)
 	if debug_jumps:
 		for sm: StateMachine in get_children().filter(func(n: Node) -> bool: return n is StateMachine):
 			sm.state_changed.connect(_on_pm_state_changed)
 
 func _physics_process(delta: float) -> void:
-	direction = Input.get_axis(\"left\", \"right\")
-	jump_wanted = Input.is_action_just_pressed(\"jump\")
+	# TODO: setup_move will replace these lambdas
+	direction = character_def.direction
+	jump_wanted = character_def.jump
 	super._physics_process(delta)
 
 func _on_pm_state_changed(from: State, to: State) -> void:
@@ -136,6 +133,11 @@ func draw_debug_markers(from: String, to: String) -> void:
 #endregion
 "
 
+[sub_resource type="Resource" id="Resource_hjaqi"]
+script = ExtResource("2_fvtld")
+foo_val = 6
+metadata/_custom_type_script = "uid://b4o6dmaf270fr"
+
 [sub_resource type="GDScript" id="GDScript_1r3l3"]
 resource_name = "Idle"
 script/source = "extends State
@@ -149,7 +151,7 @@ func _physics_process(delta: float) -> void:
 	var x := move.move(delta)
 	if move.body.is_on_floor():
 		if move.jump_wanted: sm.enter_state_named(\"Jump\")
-		elif move.crouch_button_held: sm.enter_state_named(\"Crouch\")
+		elif move.crouch: sm.enter_state_named(\"Crouch\")
 		elif x: sm.enter_state_named(\"Run\")
 	else: sm.enter_state_named(\"Fall\")
 "
@@ -173,9 +175,22 @@ func _physics_process(delta: float) -> void:
 	var move: PlatformMovement = sm.parent as PlatformMovement
 	var x := move.move(delta, true)
 	if move.body.is_on_floor():
-		Game.vfx.create_dust_effect(\"land\", move.body.position)
+		#Game.vfx.create_dust_effect(\"land\", move.body.position)
 		sm.enter_state_named(\"Jump\" if move.jump_buffer > 0.0 else \"Run\" if x else \"Idle\")
 	elif _ct < move.coyote_time && move.jump_wanted: sm.enter_state_named(\"Jump\")
+"
+
+[sub_resource type="GDScript" id="GDScript_s4jxa"]
+resource_name = "Run"
+script/source = "extends State
+
+func _physics_process(delta: float) -> void:
+	var move: PlatformMovement = sm.parent as PlatformMovement
+	var body: CharacterBody2D = move.body
+	var x := move.move(delta)
+	if !body.is_on_floor(): sm.enter_state_named(\"Fall\")
+	elif move.jump_wanted: sm.enter_state_named(\"Jump\")
+	elif !x: sm.enter_state_named(\"Idle\")
 "
 
 [node name="Player" type="CharacterBody2D" unique_id=74542194]
@@ -198,10 +213,10 @@ shape = SubResource("CapsuleShape2D_4rfs3")
 
 [node name="Move" type="Node" parent="." unique_id=642796548 node_paths=PackedStringArray("body")]
 script = SubResource("GDScript_mibv4")
+character_def = SubResource("Resource_hjaqi")
 debug_jumps = true
 body = NodePath("..")
 air_multiplier = 1.0
-fall_gravity = 0.0
 metadata/_custom_type_script = "uid://c2r6fkkwfn72n"
 
 [node name="StateMachine" type="Node" parent="Move" unique_id=441565928 node_paths=PackedStringArray("current_state")]
@@ -215,4 +230,8 @@ metadata/_custom_type_script = "uid://e6u0cmgovrff"
 
 [node name="Fall" type="Node" parent="Move/StateMachine" unique_id=1694315682]
 script = SubResource("GDScript_sfqxb")
+metadata/_custom_type_script = "uid://e6u0cmgovrff"
+
+[node name="Run" type="Node" parent="Move/StateMachine" unique_id=491263971]
+script = SubResource("GDScript_s4jxa")
 metadata/_custom_type_script = "uid://e6u0cmgovrff"

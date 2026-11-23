@@ -24,6 +24,8 @@ signal jump_fall_frame(value: float)
 
 var direction := 0.0
 var jump_wanted := false
+var jump_held := false
+var crouch := false
 
 var jump_count := 0
 var jump_buffer := 0.0
