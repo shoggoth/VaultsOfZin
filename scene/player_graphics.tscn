@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dj6jftdn1fro1"]
+
+[ext_resource type="Script" uid="uid://bea6b1micm8un" path="res://src/lib/character_graphics.gd" id="1_n4nqf"]
+[ext_resource type="Texture2D" uid="uid://rfe3fqqv8xny" path="res://assets/gfx/player.png" id="2_a0hwc"]
+
+[sub_resource type="Animation" id="Animation_4qnqm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_xo3ru"]
+resource_name = "idle"
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -1.5707963267948966, 1.5707963267948966, 2.356194490192345, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.083333336, 0.16666667, 0.2276908, 0.30470484, 0.5845552, 0.841367),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 0, 0, 0, 0, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hjaqi"]
+_data = {
+&"RESET": SubResource("Animation_4qnqm"),
+&"idle": SubResource("Animation_xo3ru")
+}
+
+[node name="Graphics" type="Node2D" unique_id=532616097]
+script = ExtResource("1_n4nqf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=70811448]
+texture = ExtResource("2_a0hwc")
+offset = Vector2(0, -16)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1985609359]
+root_node = NodePath("../Sprite2D")
+libraries/ = SubResource("AnimationLibrary_hjaqi")
+autoplay = &"idle"

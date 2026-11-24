@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://qpgaaw248jgq"]
+
+[ext_resource type="Script" uid="uid://c2r6fkkwfn72n" path="res://src/lib/platform_move.gd" id="1_yemg1"]
+[ext_resource type="Script" uid="uid://vfq17mfkilj" path="res://src/lib/state_machine.gd" id="2_whvpf"]
+
+[sub_resource type="GDScript" id="GDScript_1r3l3"]
+resource_name = "Idle"
+script/source = "extends State
+
+func enter_from(from: State, params: Dictionary) -> bool:
+	assert((sm.parent as PlatformMovement) && (sm.parent.body as CharacterBody2D), \"Invalid location in graph\")
+	return super.enter_from(from, params)
+
+func _physics_process(delta: float) -> void:
+	var move: PlatformMovement = sm.parent as PlatformMovement
+	var x := move.move(delta)
+	if move.body.is_on_floor():
+		if move.jump_wanted: sm.enter_state_named(\"Jump\")
+		elif move.crouch: sm.enter_state_named(\"Crouch\")
+		elif x: sm.enter_state_named(\"Run\")
+	else: sm.enter_state_named(\"Fall\")
+"
+
+[sub_resource type="GDScript" id="GDScript_sfqxb"]
+resource_name = "Fall"
+script/source = "extends State
+
+var _ct: float		# Timer for the coyote time comparison
+
+func enter_from(from: State, params: Dictionary) -> bool:
+	var move: PlatformMovement = sm.parent as PlatformMovement
+	move.body.velocity.y *= move.fall_gravity		# Remove the velocity slop
+	_ct = 0.0 if from && from.name == \"Run\" else move.coyote_time
+	return super.enter_from(from, params)
+
+func _process(delta: float) -> void:
+	_ct += delta
+
+func _physics_process(delta: float) -> void:
+	var move: PlatformMovement = sm.parent as PlatformMovement
+	var x := move.move(delta, true)
+	if move.body.is_on_floor():
+		#Game.vfx.create_dust_effect(\"land\", move.body.position)
+		sm.enter_state_named(\"Jump\" if move.jump_buffer > 0.0 else \"Run\" if x else \"Idle\")
+	elif _ct < move.coyote_time && move.jump_wanted: sm.enter_state_named(\"Jump\")
+"
+
+[sub_resource type="GDScript" id="GDScript_s4jxa"]
+resource_name = "Run"
+script/source = "extends State
+
+func _physics_process(delta: float) -> void:
+	var move: PlatformMovement = sm.parent as PlatformMovement
+	var body: CharacterBody2D = move.body
+	var x := move.move(delta)
+	if !body.is_on_floor(): sm.enter_state_named(\"Fall\")
+	elif move.jump_wanted: sm.enter_state_named(\"Jump\")
+	elif !x: sm.enter_state_named(\"Idle\")
+"
+
+[node name="Move" type="Node" unique_id=707546032]
+script = ExtResource("1_yemg1")
+metadata/_custom_type_script = "uid://c2r6fkkwfn72n"
+
+[node name="StateMachine" type="Node" parent="." unique_id=1228848611 node_paths=PackedStringArray("current_state")]
+script = ExtResource("2_whvpf")
+current_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://vfq17mfkilj"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1532721552]
+script = SubResource("GDScript_1r3l3")
+metadata/_custom_type_script = "uid://e6u0cmgovrff"
+
+[node name="Fall" type="Node" parent="StateMachine" unique_id=904450904]
+script = SubResource("GDScript_sfqxb")
+metadata/_custom_type_script = "uid://e6u0cmgovrff"
+
+[node name="Run" type="Node" parent="StateMachine" unique_id=2093652938]
+script = SubResource("GDScript_s4jxa")
+metadata/_custom_type_script = "uid://e6u0cmgovrff"
+
+[connection signal="state_changed" from="StateMachine" to="." method="_state_changed"]

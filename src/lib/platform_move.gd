@@ -1,5 +1,6 @@
 class_name PlatformMovement extends Node
 
+signal move_state_changed(from: State, to: State)
 signal flip(value: bool)
 signal jump_fall_frame(value: float)
 
@@ -54,6 +55,10 @@ func jump(x_boost := 0.0, reset_jump_count := true) -> void:
 func dash(delta: float, dash_direction := Vector2(direction, 0.0)) -> bool:
 	var v: = dash_direction * dash_speed * delta
 	return body.move_and_collide(v) != null
+#endregion
+
+#region State
+func _state_changed(from: State, to: State) -> void: move_state_changed.emit(from, to)
 #endregion
 
 #region Internal

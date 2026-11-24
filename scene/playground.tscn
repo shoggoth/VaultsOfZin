@@ -10,7 +10,7 @@ normal = Vector2(1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_sfqxb"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_4rfs3"]
-size = Vector2(720, 16)
+size = Vector2(640, 16)
 
 [node name="Playground" type="Node2D" unique_id=57314752]
 
@@ -20,7 +20,7 @@ script = ExtResource("1_lj4ca")
 metadata/_custom_type_script = "uid://x8gsqaksk7va"
 
 [node name="PlayerSpawn" parent="." unique_id=66804046 instance=ExtResource("3_2ob5w")]
-position = Vector2(320, 180)
+position = Vector2(69, 253)
 
 [node name="LeftPortal" type="Area2D" parent="." unique_id=1739408916]
 monitorable = false
@@ -39,5 +39,5 @@ metadata/_edit_group_ = true
 shape = SubResource("WorldBoundaryShape2D_sfqxb")
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1464066216]
-position = Vector2(360, 8)
+position = Vector2(320, 8)
 texture = SubResource("PlaceholderTexture2D_4rfs3")
