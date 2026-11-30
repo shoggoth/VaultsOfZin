@@ -14,4 +14,4 @@ var dash_button_held := false:
 	get: return Input.is_action_pressed("dash")
 
 func setup_move(move: PlatformMovement) -> void:
-	prints("Foo value =", foo_val, move)
+	prints("CharacterDef.setup_move value =", foo_val, move)

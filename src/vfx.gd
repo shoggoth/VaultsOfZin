@@ -1,5 +1,5 @@
 class_name VFX extends Node2D
-# TODO: Make this more general and put the code in the PartticleCongig maybe
+# TODO: Make this more general and put the code in the ParticleCongig maybe and a placeholder for the scenes
 
 #const DUST = preload("uid://dfbuarttortgt")
 #const HIT_PS = preload("uid://cosvq6bwacmaj")
