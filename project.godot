@@ -71,7 +71,10 @@ jump={
 
 [physics]
 
+common/physics_ticks_per_second=50
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
+common/enable_object_picking=false
 
 [rendering]
 

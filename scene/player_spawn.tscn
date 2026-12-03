@@ -9,6 +9,7 @@ script/source = "extends Node2D
 enum AddNode { PARENT, ROOT }
 
 @export var add_to_node: AddNode
+@export var free_marker := true
 
 func _ready() -> void:
 	(func(player: CharacterBody2D) -> void:
@@ -20,7 +21,7 @@ func _ready() -> void:
 				AddNode.PARENT:
 					get_parent().add_child.call_deferred(player)
 	).call_deferred(Game.player)
-	queue_free()
+	if free_marker: queue_free()
 "
 
 [node name="PlayerSpawn" type="Node2D" unique_id=66804046]
