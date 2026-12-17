@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d3100udtcxrdq"]
 
-[ext_resource type="Texture2D" uid="uid://rfe3fqqv8xny" path="res://assets/gfx/player.png" id="1_s6o33"]
+[ext_resource type="Texture2D" uid="uid://3xfgd5gtkard" path="res://assets/gfx/player.aseprite" id="1_sp6gk"]
 
 [sub_resource type="GDScript" id="GDScript_yotgl"]
 resource_name = "PlayerSpawn"
@@ -30,7 +30,7 @@ metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1039061029]
 modulate = Color(0, 1, 0.20784314, 0.6313726)
-texture = ExtResource("1_s6o33")
+texture = ExtResource("1_sp6gk")
 offset = Vector2(0, -16)
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 32)

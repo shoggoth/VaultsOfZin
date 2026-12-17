@@ -41,6 +41,10 @@ window/stretch/mode="canvas_items"
 
 text_editor/behavior/general/find_in_file_extensions=PackedStringArray("gd", "gdshader", "tscn")
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/AsepriteWizard/plugin.cfg")
+
 [input]
 
 up={

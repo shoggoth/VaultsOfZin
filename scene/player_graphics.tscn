@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dj6jftdn1fro1"]
 
 [ext_resource type="Script" uid="uid://bea6b1micm8un" path="res://src/lib/character_graphics.gd" id="1_n4nqf"]
-[ext_resource type="Texture2D" uid="uid://rfe3fqqv8xny" path="res://assets/gfx/player.png" id="2_a0hwc"]
+[ext_resource type="Texture2D" uid="uid://3xfgd5gtkard" path="res://assets/gfx/player.aseprite" id="2_n4nqf"]
 
 [sub_resource type="Animation" id="Animation_4qnqm"]
 length = 0.001
@@ -69,7 +69,7 @@ _data = {
 script = ExtResource("1_n4nqf")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=70811448]
-texture = ExtResource("2_a0hwc")
+texture = ExtResource("2_n4nqf")
 offset = Vector2(0, -16)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1985609359]
