@@ -10,6 +10,7 @@
 [sub_resource type="GDScript" id="GDScript_7k0g7"]
 resource_name = "Game"
 script/source = "extends Node
+# NOTE: Single player game
 
 const PLAYER_SCENE = preload(\"res://scene/player.tscn\")
 const CONFIG_PATH = \"user://Settings.cfg\"
@@ -17,6 +18,7 @@ const CONFIG_PATH = \"user://Settings.cfg\"
 # Signal bus. Is it a pattern or an anti-pattern? Depends who you ask.
 @warning_ignore_start(\"unused_signal\")
 signal game_is_over
+signal scene_transitioned
 signal shake_camera(strength: float)
 signal input_hint_changed(hint: StringName)
 @warning_ignore_restore(\"unused_signal\")
@@ -73,6 +75,7 @@ func transition_to_scene(scene_name: String, cmp := Callable()) -> void:
 		if cmp.is_valid(): cmp.call(scn)
 		root.add_child(scn)
 		get_tree().current_scene = scn
+		scene_transitioned.emit()
 		$Transition.fade_in()
 		player.process_mode = Node.PROCESS_MODE_INHERIT
 		for t in frame_delay_count: await get_tree().process_frame
