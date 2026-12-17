@@ -16,6 +16,8 @@ size = Vector2(640, 16)
 resource_name = "Temp"
 script/source = "extends Node
 
+@export var test_warning := false
+
 const utils = preload(\"res://src/lib/utils.gd\")
 
 func _ready() -> void:
@@ -35,7 +37,7 @@ func _ready() -> void:
 	db.get_or_add(\"test3\", self.set_meta)
 	(db[\"test3\"] as Callable).call(\"db2\", { \"gomp\" : 67567, \"menir\" : self })
 	
-	utils.warning(\"arf\", \"foo\", \"bar\")
+	if test_warning: utils.warning(\"arf\", \"foo\", \"bar\")
 "
 
 [node name="Playground" type="Node2D" unique_id=57314752]

@@ -1,6 +1,8 @@
 class_name CharacterGraphics2D extends Node2D
 # NOTE: All animation names are converted to lower case
 
+@export var check_anim_exists := true
+
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
@@ -14,6 +16,7 @@ var animation : String:
 		return animation_player.current_animation
 	set(value):
 		var an := value.to_lower()
+		if check_anim_exists && !animation_player.has_animation(value): return
 		animation_player.play(an)
 		match an:
 			"jump", "fall":

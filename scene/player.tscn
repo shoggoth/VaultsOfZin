@@ -85,6 +85,7 @@ metadata/_custom_type_script = "uid://b4o6dmaf270fr"
 metadata/db = {}
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=104081979]
+process_callback = 0
 script = SubResource("GDScript_4rfs3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=346589996]
