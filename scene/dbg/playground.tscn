@@ -12,34 +12,6 @@ normal = Vector2(1, 0)
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_4rfs3"]
 size = Vector2(640, 16)
 
-[sub_resource type="GDScript" id="GDScript_4rfs3"]
-resource_name = "Temp"
-script/source = "extends Node
-
-@export var test_warning := false
-
-const utils = preload(\"res://src/lib/utils.gd\")
-
-func _ready() -> void:
-	var db := utils.db(self)
-	
-	utils.db(self)[\"test\"] = 19
-	print(db[\"test\"])
-	utils.db(self)[\"test\"] = 23
-	print(db[\"test\"])
-	
-	print(db.get_or_add(\"test1\", 2316))
-	utils.db(self)[\"test1\"] = 2317
-	print(db[\"test1\"])
-	db[\"test2\"] = \"23t2\"
-	print(db[\"test2\"])
-	
-	db.get_or_add(\"test3\", self.set_meta)
-	(db[\"test3\"] as Callable).call(\"db2\", { \"gomp\" : 67567, \"menir\" : self })
-	
-	if test_warning: utils.warning(\"arf\", \"foo\", \"bar\")
-"
-
 [node name="Playground" type="Node2D" unique_id=57314752]
 
 [node name="LevelBounds" type="Node2D" parent="." unique_id=407588206]
@@ -59,16 +31,13 @@ metadata/_custom_type_script = "uid://vcnd3fq4nkid"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftPortal" unique_id=1959333157]
 shape = SubResource("WorldBoundaryShape2D_4rfs3")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=598135634]
+[node name="Floor" type="StaticBody2D" parent="." unique_id=598135634]
 position = Vector2(0, 344)
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=721748510]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=721748510]
 shape = SubResource("WorldBoundaryShape2D_sfqxb")
 
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1464066216]
+[node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=1464066216]
 position = Vector2(320, 8)
 texture = SubResource("PlaceholderTexture2D_4rfs3")
-
-[node name="DB" type="Node" parent="." unique_id=1542558718]
-script = SubResource("GDScript_4rfs3")

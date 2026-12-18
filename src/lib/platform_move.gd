@@ -53,6 +53,7 @@ func jump(x_boost := 0.0, reset_jump_count := true) -> void:
 	body.velocity.x += x_boost * max_speed * jump_x_boost
 
 func dash(delta: float, dash_direction := Vector2(direction, 0.0)) -> bool:
+	# TODO: Consider replacing this with a velocity tween as in https://www.youtube.com/watch?v=rwAXeJ9kjZ0&t=5381s
 	var v: = dash_direction * dash_speed * delta
 	return body.move_and_collide(v) != null
 #endregion
