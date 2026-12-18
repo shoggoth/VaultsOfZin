@@ -1,8 +1,17 @@
 class_name PlatformMovement extends Node
+## Provides platformer style movement for a CharacterBody2D.
+##
+## Left and right movement with acceleration
+## Jumping, coyote time, jump buffer, multi jump
+## Compatible with the state machine although it can be used without for simple cases
+##
+## @tutorial(ClearCode): https://www.youtube.com/watch?v=rwAXeJ9kjZ0
+## @tutorial(Michael Games): https://www.youtube.com/watch?v=wd_MRuHvSpA
+## @experimental
 
-signal move_state_changed(from: State, to: State)
-signal flip(value: bool)
-signal jump_fall_frame(value: float)
+signal move_state_changed(from: State, to: State)	## Can be used to rebroadcast from the state machine if one is connected.
+signal flip(value: bool)							## Flip the sprite assuming the graphics are drawn facing to the right.
+signal jump_fall_frame(value: float)				## Use this to step through the paused jump or fall animation.
 
 @export var body: CharacterBody2D
 @export_group("Running")

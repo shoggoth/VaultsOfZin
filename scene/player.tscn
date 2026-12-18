@@ -47,6 +47,7 @@ func _physics_process(delta: float) -> void:
 	# TODO: setup_move will replace these lambdas
 	direction = character_def.direction
 	jump_wanted = character_def.jump
+	jump_held = character_def.jump_held
 	super._physics_process(delta)
 
 func _debug_state_changed(from: State, to: State) -> void:
