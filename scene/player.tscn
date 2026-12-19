@@ -37,6 +37,8 @@ script/source = "extends PlatformMovement
 @export var character_def: CharacterDef
 @export var debug_jumps := false
 
+var dash_press := false
+
 func _ready() -> void:
 	character_def.setup_move(self)
 	if debug_jumps:
@@ -47,6 +49,7 @@ func _physics_process(delta: float) -> void:
 	# TODO: setup_move will replace these lambdas
 	direction = character_def.direction
 	jump_delta = character_def.jump_delta
+	dash_press = character_def.dash_delta == 1
 	super._physics_process(delta)
 
 func _debug_state_changed(from: State, to: State) -> void:

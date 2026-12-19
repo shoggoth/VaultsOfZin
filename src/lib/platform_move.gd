@@ -30,7 +30,7 @@ signal jump_fall_frame(value: float)				## Use this to step through the paused j
 @export var fall_gravity := 1.0			## Fall gravity multiplied by get_gravity() value
 @export var coyote_time := 0.0			## Time jump is still available after falling
 @export_group("Dashing")
-@export var dash_speed := 90.0			## No-acceleration dash speed
+@export var dash_speed := max_speed		## No-acceleration dash speed
 
 var direction := 0.0
 var jump_delta := 0
