@@ -15,4 +15,6 @@ func setup_move(move: PlatformMovement) -> void:
 	prints("CharacterDef.setup_move value =", foo_val, move)
 
 func _button_delta(name: String) -> int:
-	return 1 if Input.is_action_just_pressed(name) else -1 if Input.is_action_just_released(name) else 0
+	var jp := Input.is_action_just_pressed(name)
+	var jr := Input.is_action_just_released(name)
+	return 0 if jp == jr else 1 if jp else -1
