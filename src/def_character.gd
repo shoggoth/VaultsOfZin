@@ -4,14 +4,15 @@ class_name CharacterDef extends Resource
 
 var direction: float:
 	get: return Input.get_axis("left", "right")
-var jump := false:
-	get: return Input.is_action_just_pressed("jump")
-var jump_held := false:
-	get: return Input.is_action_pressed("jump")
-var crouch := false:
-	get: return Input.is_action_pressed("down")
-var dash_button_held := false:
-	get: return Input.is_action_pressed("dash")
+var jump_delta := 0:
+	get: return _button_delta("jump")
+var crouch_delta := 0:
+	get: return _button_delta("down")
+var dash_delta := 0:
+	get: return _button_delta("dash")
 
 func setup_move(move: PlatformMovement) -> void:
 	prints("CharacterDef.setup_move value =", foo_val, move)
+
+func _button_delta(name: String) -> int:
+	return 1 if Input.is_action_just_pressed(name) else -1 if Input.is_action_just_released(name) else 0

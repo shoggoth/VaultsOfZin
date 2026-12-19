@@ -15,8 +15,8 @@ func _physics_process(delta: float) -> void:
 	var move: PlatformMovement = sm.parent as PlatformMovement
 	var x := move.move(delta)
 	if move.body.is_on_floor():
-		if move.jump_wanted: sm.enter_state_named(\"Jump\")
-		elif move.crouch: sm.enter_state_named(\"Crouch\")
+		if move.jump_delta > 0: sm.enter_state_named(\"Jump\")
+		#elif move.crouch_delta > 0: sm.enter_state_named(\"Crouch\")
 		elif x: sm.enter_state_named(\"Run\")
 	else: sm.enter_state_named(\"Fall\")
 "
@@ -30,7 +30,7 @@ func _physics_process(delta: float) -> void:
 	var body: CharacterBody2D = move.body
 	var x := move.move(delta)
 	if !body.is_on_floor(): sm.enter_state_named(\"Fall\")
-	elif move.jump_wanted: sm.enter_state_named(\"Jump\")
+	elif move.jump_delta > 0: sm.enter_state_named(\"Jump\")
 	elif !x: sm.enter_state_named(\"Idle\")
 "
 
@@ -49,8 +49,8 @@ func _physics_process(delta: float) -> void:
 	var body: CharacterBody2D = move.body
 	var x := move.move(delta, true, true)
 	if body.velocity.y >= 0: sm.enter_state_named(\"Fall\")
-	elif move.jump_wanted: move.jump(x, false)
-	elif !move.jump_held: body.velocity.y *= move.jump_height_multiplier
+	elif move.jump_delta > 0: move.jump(x, false)
+	elif move.jump_delta < 0: body.velocity.y *= move.jump_height_multiplier
 "
 
 [sub_resource type="GDScript" id="GDScript_sfqxb"]
@@ -74,7 +74,7 @@ func _physics_process(delta: float) -> void:
 	if move.body.is_on_floor():
 		#Game.vfx.create_dust_effect(\"land\", move.body.position)
 		sm.enter_state_named(\"Jump\" if move.jump_buffer > 0.0 else \"Run\" if x else \"Idle\")
-	elif _ct < move.coyote_time && move.jump_wanted: sm.enter_state_named(\"Jump\")
+	elif _ct < move.coyote_time && move.jump_delta > 0: sm.enter_state_named(\"Jump\")
 "
 
 [node name="Move" type="Node" unique_id=707546032]

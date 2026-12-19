@@ -33,15 +33,13 @@ signal jump_fall_frame(value: float)				## Use this to step through the paused j
 @export var dash_speed := 90.0			## No-acceleration dash speed
 
 var direction := 0.0
-var jump_wanted := false
-var jump_held := false
-var crouch := false
+var jump_delta := 0
 
 var jump_count := 0
 var jump_buffer := 0.0
 
 func _physics_process(delta: float) -> void:
-	jump_buffer = jump_buffer_time if jump_wanted else jump_buffer - delta
+	jump_buffer = jump_buffer_time if jump_delta > 0 else jump_buffer - delta
 	# For combined, velocity dependant jump / fall animations
 	if body.velocity.y:
 		var frame := remap(body.velocity.y, -jump_speed, 0, 0, 0.5) if body.velocity.y < 0 else remap(body.velocity.y, 0, terminal_velocity, 0.5, 1.0)
