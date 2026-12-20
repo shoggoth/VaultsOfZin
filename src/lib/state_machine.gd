@@ -42,6 +42,6 @@ func _on_child_entered_tree(child: Node) -> void:
 		if child == current_state:
 			child.process_mode = Node.PROCESS_MODE_INHERIT
 			child.enter_from(null, {})
-			state_changed.emit(null, current_state)
+			state_changed.emit.call_deferred(null, current_state)	# Defer this as the signalled node might not be ready as yet
 		else:
 			child.process_mode = Node.PROCESS_MODE_DISABLED

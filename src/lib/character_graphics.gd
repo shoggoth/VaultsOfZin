@@ -16,7 +16,7 @@ var animation : String:
 		return animation_player.current_animation
 	set(value):
 		var an := value.to_lower()
-		if check_anim_exists && !animation_player.has_animation(value): return
+		if check_anim_exists && !animation_player.has_animation(an): return
 		animation_player.play(an)
 		match an:
 			"jump", "fall":
