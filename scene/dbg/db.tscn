@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://qs2ehk874fp7"]
 
 [sub_resource type="GDScript" id="GDScript_1mipi"]
-resource_name = "Temp"
+resource_name = "DB"
 script/source = "extends Node
 
 @export var test_warning := false

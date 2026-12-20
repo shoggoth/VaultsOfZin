@@ -49,9 +49,9 @@ func _physics_process(delta: float) -> void:
 	var move: PlatformMovement = sm.parent as PlatformMovement
 	var body: CharacterBody2D = move.body
 	var x := move.move(delta, true, true)
+	if move.jump_delta < 0: body.velocity.y *= move.jump_height_multiplier
 	if body.velocity.y >= 0: sm.enter_state_named(\"Fall\")
 	elif move.jump_delta > 0: move.jump(x, false)
-	elif move.jump_delta < 0: body.velocity.y *= move.jump_height_multiplier
 "
 
 [sub_resource type="GDScript" id="GDScript_sfqxb"]

@@ -36,20 +36,20 @@ script/source = "extends PlatformMovement
 
 @export var character_def: CharacterDef
 @export var debug_jumps := false
+@export var debug_state_changes := false
 
 var dash_press := false
 
 func _ready() -> void:
-	character_def.setup_move(self)
+	if character_def.has_method(\"setup\"): character_def.setup(self)
 	if debug_jumps:
 		for sm: StateMachine in get_children().filter(func(n: Node) -> bool: return n is StateMachine):
 			sm.state_changed.connect(_debug_state_changed)
 
 func _physics_process(delta: float) -> void:
-	# TODO: setup_move will replace these lambdas
-	direction = character_def.direction
-	jump_delta = character_def.jump_delta
-	dash_press = character_def.dash_delta == 1
+	direction = Input.get_axis(\"left\", \"right\")
+	jump_delta = _button_delta(\"jump\")
+	dash_press = Input.is_action_just_pressed(\"dash\")
 	super._physics_process(delta)
 
 func _debug_state_changed(from: State, to: State) -> void:
@@ -58,7 +58,13 @@ func _debug_state_changed(from: State, to: State) -> void:
 func _state_changed(from: State, to: State) -> void:
 	# Can override this function so that we don't need to resend the signal from the PlatformMovement
 	super._state_changed(from, to)
-	prints(\"State changed (for animation)\", from, \"->\", to)
+	if debug_state_changes: prints(\"State changed (for animation)\", from, \"->\", to)
+
+func _button_delta(action: String) -> int:
+	# NOTE: Button press and release in the same frame will result in 0 delta
+	var jp := Input.is_action_just_pressed(action)
+	var jr := Input.is_action_just_released(action)
+	return 0 if jp == jr else 1 if jp else -1
 
 #region Debugging
 func draw_debug_markers(from: String, to: String) -> void:
@@ -82,6 +88,7 @@ func draw_debug_markers(from: String, to: String) -> void:
 
 [sub_resource type="Resource" id="Resource_fvtld"]
 script = ExtResource("2_fvtld")
+foo_val = 3
 metadata/_custom_type_script = "uid://b4o6dmaf270fr"
 
 [node name="Player" type="CharacterBody2D" unique_id=74542194]
@@ -101,6 +108,7 @@ shape = SubResource("CapsuleShape2D_4rfs3")
 script = SubResource("GDScript_fvtld")
 character_def = SubResource("Resource_fvtld")
 debug_jumps = true
+debug_state_changes = false
 body = NodePath("..")
 
 [connection signal="flip" from="Move" to="Graphics" method="_on_flip"]
