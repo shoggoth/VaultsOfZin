@@ -22,6 +22,9 @@ var animation : String:
 			"jump", "fall":
 				animation_player.pause()
 
+func _ready() -> void:
+	print("Animation ready")
+
 func _on_flip(value: bool) -> void:
 	flip_h = value
 

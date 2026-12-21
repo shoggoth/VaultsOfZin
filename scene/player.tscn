@@ -26,10 +26,6 @@ func _on_camera_shake(strength: float = 4.0) -> void:
 	_ss = min(_ss + strength, max_shake)
 "
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hjaqi"]
-radius = 4.0
-height = 32.0
-
 [sub_resource type="GDScript" id="GDScript_wnsyj"]
 resource_name = "Move"
 script/source = "extends PlatformMovement
@@ -53,7 +49,7 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 
 func _debug_state_changed(from: State, to: State) -> void:
-	if OS.is_debug_build() && debug_jumps: draw_debug_markers(from.name, to.name)
+	if OS.is_debug_build() && from && debug_jumps: draw_debug_markers(from.name, to.name)
 
 func _state_changed(from: State, to: State) -> void:
 	# Can override this function so that we don't need to resend the signal from the PlatformMovement
@@ -70,7 +66,7 @@ func _button_delta(action: String) -> int:
 func draw_debug_markers(from: String, to: String) -> void:
 	var place_debug_marker := func(colour: Color) -> void:
 		var dm := DebugMarker2D.new()
-		dm.line_width = 2.0
+		#dm.line_width = 2.0
 		dm.modulate = colour
 		dm.global_position = body.global_position
 		get_tree().root.add_child(dm)
@@ -90,6 +86,10 @@ func draw_debug_markers(from: String, to: String) -> void:
 script = ExtResource("2_fvtld")
 metadata/_custom_type_script = "uid://b4o6dmaf270fr"
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hjaqi"]
+radius = 4.0
+height = 32.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rtm52"]
 size = Vector2(20, 32)
 
@@ -101,14 +101,14 @@ script = SubResource("GDScript_fvtld")
 
 [node name="Graphics" parent="." index="1" unique_id=532616097 instance=ExtResource("1_fvtld")]
 
-[node name="CollisionShape2D" parent="." index="2" unique_id=346589996]
-shape = SubResource("CapsuleShape2D_hjaqi")
-
-[node name="Move" parent="." index="3" unique_id=707546032]
+[node name="Move" parent="." index="2" unique_id=707546032]
 script = SubResource("GDScript_wnsyj")
 character_def = SubResource("Resource_hjaqi")
-debug_jumps = false
+debug_jumps = true
 debug_state_changes = false
+
+[node name="CollisionShape2D" parent="." index="3" unique_id=346589996]
+shape = SubResource("CapsuleShape2D_hjaqi")
 
 [node name="CollisionShape2D" parent="HurtBox" parent_id_path=PackedInt32Array(168067579) index="0" unique_id=1136098051]
 position = Vector2(0, -16)

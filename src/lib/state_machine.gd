@@ -12,6 +12,7 @@ func _ready() -> void:
 	parent = get_parent()
 	if connect_child_entry: connect("child_entered_tree", _on_child_entered_tree)
 	for child in get_children(): _on_child_entered_tree(child)
+	print("SM ready")
 
 func get_state(named: String) -> State:
 	return get_node(named) as State
