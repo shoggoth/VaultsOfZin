@@ -13,7 +13,7 @@ signal move_state_changed(from: State, to: State)	## Can be used to rebroadcast 
 signal flip(value: bool)							## Flip the sprite assuming the graphics are drawn facing to the right.
 signal jump_fall_frame(value: float)				## Use this to step through the paused jump or fall animation.
 
-@export var body: CharacterBody2D
+@export var body: CharacterBody2D = null
 @export_group("Running")
 @export var max_speed := 90.0			## Maximum allowed run speed
 @export var acceleration := 900.0		## Acceleration rate

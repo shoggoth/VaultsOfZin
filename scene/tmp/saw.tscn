@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b7vigtvo7h21v"]
+
+[ext_resource type="SpriteFrames" uid="uid://b35do1yaxkkm3" path="res://assets/gfx/saw.aseprite" id="2_6ct10"]
+
+[sub_resource type="GDScript" id="GDScript_rwv5s"]
+resource_name = "Saw"
+script/source = "extends HitBox
+
+@export var speed := 90.0
+@export var path: Path2D = null
+
+var _pf: PathFollow2D
+
+func _ready() -> void:
+	if path:
+		_pf = PathFollow2D.new()
+		_pf.progress = 0
+		path.add_child(_pf)
+	super._ready()
+
+func _process(delta: float) -> void:
+	if _pf: 
+		_pf.progress += delta * speed
+		position = _pf.global_position
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lhm0e"]
+
+[node name="Saw" type="Area2D" unique_id=982607038]
+collision_layer = 0
+collision_mask = 18
+script = SubResource("GDScript_rwv5s")
+metadata/_custom_type_script = "uid://bh844k5yftkou"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=248889762]
+shape = SubResource("CircleShape2D_lhm0e")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=822780775]
+sprite_frames = ExtResource("2_6ct10")
+autoplay = "default"
+frame_progress = 0.13065018

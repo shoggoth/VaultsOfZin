@@ -1,22 +1,27 @@
 [gd_scene format=3 uid="uid://cxtq5er0gwmws"]
 
+[ext_resource type="Script" uid="uid://bhnqbd2tts34m" path="res://src/lib/health.gd" id="1_rtm52"]
 [ext_resource type="Script" uid="uid://cmste18jy0y7p" path="res://src/lib/hurtbox.gd" id="2_rtm52"]
-[ext_resource type="PackedScene" uid="uid://qpgaaw248jgq" path="res://scene/move.tscn" id="2_wts8j"]
 
 [node name="Mob" type="CharacterBody2D" unique_id=74542194]
+collision_layer = 0
 metadata/db = {}
 
-[node name="Move" parent="." unique_id=707546032 node_paths=PackedStringArray("body") instance=ExtResource("2_wts8j")]
-body = NodePath("..")
-dash_speed = null
+[node name="Health" type="Node" parent="." unique_id=984580909]
+script = ExtResource("1_rtm52")
+metadata/_custom_type_script = "uid://bhnqbd2tts34m"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=346589996]
 position = Vector2(0, -16)
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=168067579]
+collision_layer = 0
+collision_mask = 0
 monitoring = false
 script = ExtResource("2_rtm52")
 metadata/_custom_type_script = "uid://cmste18jy0y7p"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1136098051]
 debug_color = Color(0.662611, 0.5128501, 0.06815087, 0.41960785)
+
+[connection signal="damage_taken" from="HurtBox" to="Health" method="_on_damage_taken"]

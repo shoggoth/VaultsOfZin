@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://cr0aeh2egnakk"]
 
 [ext_resource type="Script" uid="uid://x8gsqaksk7va" path="res://src/lib/level_bounds.gd" id="1_lj4ca"]
-[ext_resource type="PackedScene" uid="uid://d3100udtcxrdq" path="res://scene/player_spawn.tscn" id="3_2ob5w"]
 [ext_resource type="Script" uid="uid://vcnd3fq4nkid" path="res://src/portal.gd" id="3_clejj"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4rfs3"]
@@ -18,10 +17,6 @@ size = Vector2(640, 16)
 z_index = 256
 script = ExtResource("1_lj4ca")
 metadata/_custom_type_script = "uid://x8gsqaksk7va"
-
-[node name="PlayerSpawn" parent="." unique_id=66804046 instance=ExtResource("3_2ob5w")]
-position = Vector2(69, 253)
-free_marker = false
 
 [node name="LeftPortal" type="Area2D" parent="." unique_id=1739408916]
 monitorable = false

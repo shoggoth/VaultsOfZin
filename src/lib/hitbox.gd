@@ -1,5 +1,5 @@
 class_name HitBox extends Area2D
-# NOTE: Set the collision mask
+# NOTE: Set the collision Mask
 
 @export var damage_dealt := 1.0
 @export var free_after_hit := false

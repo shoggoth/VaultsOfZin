@@ -484,6 +484,7 @@ mesh = SubResource("ArrayMesh_xlg7c")
 texture = SubResource("GradientTexture1D_mibv4")
 
 [node name="Debug" type="CanvasLayer" parent="." unique_id=1006276389]
+visible = false
 script = SubResource("GDScript_ce6nb")
 
 [node name="Control" type="Control" parent="Debug" unique_id=577385567]
