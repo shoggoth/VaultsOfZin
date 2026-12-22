@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://dj6jftdn1fro1" path="res://scene/player_graphics.tscn" id="1_fvtld"]
 [ext_resource type="PackedScene" uid="uid://cxtq5er0gwmws" path="res://scene/mob.tscn" id="1_xo3ru"]
-[ext_resource type="PackedScene" uid="uid://qpgaaw248jgq" path="res://scene/move.tscn" id="3_fvtld"]
 
 [sub_resource type="GDScript" id="GDScript_fvtld"]
 script/source = "extends Camera2D
@@ -26,7 +25,7 @@ func _on_camera_shake(strength: float = 4.0) -> void:
 	_ss = min(_ss + strength, max_shake)
 "
 
-[sub_resource type="GDScript" id="GDScript_8jgfq"]
+[sub_resource type="GDScript" id="GDScript_0a0b6"]
 resource_name = "Move"
 script/source = "extends PlatformMovement
 
@@ -87,7 +86,7 @@ radius = 4.0
 height = 32.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rtm52"]
-size = Vector2(20, 32)
+size = Vector2(8, 32)
 
 [node name="Player" unique_id=74542194 instance=ExtResource("1_xo3ru")]
 collision_layer = 2
@@ -99,13 +98,11 @@ script = SubResource("GDScript_fvtld")
 
 [node name="Graphics" parent="." index="1" unique_id=532616097 instance=ExtResource("1_fvtld")]
 
-[node name="Move" parent="." index="2" unique_id=707546032 node_paths=PackedStringArray("body") instance=ExtResource("3_fvtld")]
-script = SubResource("GDScript_8jgfq")
+[node name="Move" parent="." index="2" unique_id=707546032]
+script = SubResource("GDScript_0a0b6")
 character_def = null
-debug_jumps = false
+debug_jumps = true
 debug_state_changes = false
-body = NodePath("..")
-dash_speed = null
 
 [node name="CollisionShape2D" parent="." index="4" unique_id=346589996]
 shape = SubResource("CapsuleShape2D_hjaqi")

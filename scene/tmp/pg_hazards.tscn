@@ -18,7 +18,7 @@ point_count = 5
 [node name="Hazards" unique_id=57314752 instance=ExtResource("1_su4u4")]
 
 [node name="Player" parent="." index="0" unique_id=74542194 instance=ExtResource("2_mdoq2")]
-position = Vector2(263, 325)
+position = Vector2(154, 245)
 
 [node name="Hazards" type="Node2D" parent="." index="4" unique_id=907846347]
 

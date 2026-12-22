@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://cxtq5er0gwmws"]
 
+[ext_resource type="PackedScene" uid="uid://qpgaaw248jgq" path="res://scene/move.tscn" id="1_0a0b6"]
 [ext_resource type="Script" uid="uid://bhnqbd2tts34m" path="res://src/lib/health.gd" id="1_rtm52"]
 [ext_resource type="Script" uid="uid://cmste18jy0y7p" path="res://src/lib/hurtbox.gd" id="2_rtm52"]
 
 [node name="Mob" type="CharacterBody2D" unique_id=74542194]
 collision_layer = 0
 metadata/db = {}
+
+[node name="Move" parent="." unique_id=707546032 node_paths=PackedStringArray("body") instance=ExtResource("1_0a0b6")]
+body = NodePath("..")
+dash_speed = null
 
 [node name="Health" type="Node" parent="." unique_id=984580909]
 script = ExtResource("1_rtm52")

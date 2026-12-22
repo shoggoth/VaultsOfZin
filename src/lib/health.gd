@@ -6,7 +6,7 @@ signal lives_changed(lives: int)
 signal health_changed(health: float, max_health: float)
 signal invincibility_changed(state: bool)
 
-const HP_MAX = 32.0
+const MAX_HEALTH = 32.0
 
 @export_group("Lives")
 @export var lives: int = 1:
@@ -15,13 +15,13 @@ const HP_MAX = 32.0
 		lives = value
 		lives_changed.emit(lives)
 @export_group("Health")
-@export_range(0, HP_MAX, 1.0, "suffix:hp") var max_health: float = 1.0:
+@export_range(0, MAX_HEALTH, 1.0, "suffix:hp") var max_health: float = 1.0:
 	set(value):
 		if value != max_health:
 			max_health = value
 			health = clampf(health, health, max_health)
 			health_changed.emit(health, max_health)
-@export_range(0, HP_MAX, 0.5, "suffix:hp") var health: float = 1.0:
+@export_range(0, MAX_HEALTH, 0.5, "suffix:hp") var health: float = 1.0:
 	set(value):
 		if value == health || value > max_health: return
 		health = value
