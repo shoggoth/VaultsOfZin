@@ -3,28 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://dj6jftdn1fro1" path="res://scene/player_graphics.tscn" id="1_fvtld"]
 [ext_resource type="PackedScene" uid="uid://cxtq5er0gwmws" path="res://scene/mob.tscn" id="1_xo3ru"]
 
-[sub_resource type="GDScript" id="GDScript_fvtld"]
-script/source = "extends Camera2D
-# TODO: test reset_smoothing on scene transition https://www.youtube.com/watch?v=ZvvdWRqcwmE
-
-@export var shake_decay := 5.0
-@export var max_shake := 20.0
-
-var _ss: float
-
-func _ready() -> void:
-	Game.scene_transitioned.connect(func() -> void: reset_smoothing())
-	Game.shake_camera.connect(_on_camera_shake)
-
-func _process(delta: float) -> void:
-	if _ss > 0.125:
-		offset = Vector2(randf_range(_ss, -_ss), randf_range(_ss, -_ss))
-		_ss = lerp(_ss, 0.0, delta * shake_decay)
-
-func _on_camera_shake(strength: float = 4.0) -> void:
-	_ss = min(_ss + strength, max_shake)
-"
-
 [sub_resource type="GDScript" id="GDScript_0a0b6"]
 resource_name = "Move"
 script/source = "extends PlatformMovement
@@ -81,6 +59,28 @@ func draw_debug_markers(from: String, to: String) -> void:
 #endregion
 "
 
+[sub_resource type="GDScript" id="GDScript_fvtld"]
+script/source = "extends Camera2D
+# TODO: test reset_smoothing on scene transition https://www.youtube.com/watch?v=ZvvdWRqcwmE
+
+@export var shake_decay := 5.0
+@export var max_shake := 20.0
+
+var _ss: float
+
+func _ready() -> void:
+	Game.scene_transitioned.connect(func() -> void: reset_smoothing())
+	Game.shake_camera.connect(_on_camera_shake)
+
+func _process(delta: float) -> void:
+	if _ss > 0.125:
+		offset = Vector2(randf_range(_ss, -_ss), randf_range(_ss, -_ss))
+		_ss = lerp(_ss, 0.0, delta * shake_decay)
+
+func _on_camera_shake(strength: float = 4.0) -> void:
+	_ss = min(_ss + strength, max_shake)
+"
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hjaqi"]
 radius = 4.0
 height = 32.0
@@ -92,19 +92,20 @@ size = Vector2(8, 32)
 collision_layer = 2
 collision_mask = 5
 
-[node name="Camera2D" type="Camera2D" parent="." index="0" unique_id=1539861713]
-process_callback = 0
-script = SubResource("GDScript_fvtld")
-
-[node name="Graphics" parent="." index="1" unique_id=532616097 instance=ExtResource("1_fvtld")]
-
-[node name="Move" parent="." index="2" unique_id=707546032]
+[node name="Move" parent="." index="0" unique_id=707546032]
 script = SubResource("GDScript_0a0b6")
 character_def = null
 debug_jumps = true
 debug_state_changes = false
 
+[node name="Camera2D" type="Camera2D" parent="." index="2" unique_id=1539861713]
+process_callback = 0
+script = SubResource("GDScript_fvtld")
+
+[node name="Graphics" parent="." index="3" unique_id=532616097 instance=ExtResource("1_fvtld")]
+
 [node name="CollisionShape2D" parent="." index="4" unique_id=346589996]
+position = Vector2(0, -16)
 shape = SubResource("CapsuleShape2D_hjaqi")
 
 [node name="HurtBox" parent="." index="5" unique_id=168067579]

@@ -11,6 +11,12 @@ _data = {
 }
 point_count = 5
 
+[sub_resource type="Curve2D" id="Curve2D_xxj3r"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 183, 234, 0, 0, 0, 0, 334, 235, 0, 0, 0, 0, 333, 337)
+}
+point_count = 3
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mdoq2"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_xxj3r"]
@@ -23,17 +29,26 @@ position = Vector2(154, 245)
 [node name="Hazards" type="Node2D" parent="." index="4" unique_id=907846347]
 
 [node name="Saw" parent="Hazards" index="0" unique_id=982607038 node_paths=PackedStringArray("path") instance=ExtResource("4_mdoq2")]
-path = NodePath("../Path2D")
+speed = 3.0
+path = NodePath("../CircularPath")
 
 [node name="Saw2" parent="Hazards" index="1" unique_id=982256227 node_paths=PackedStringArray("path") instance=ExtResource("4_mdoq2")]
-speed = -20.0
-path = NodePath("../Path2D")
+speed = -1.0
+path = NodePath("../CircularPath")
 
-[node name="Path2D" type="Path2D" parent="Hazards" index="2" unique_id=1961943684]
+[node name="Saw3" parent="Hazards" index="2" unique_id=277990679 node_paths=PackedStringArray("path") instance=ExtResource("4_mdoq2")]
+speed = 5.0
+path = NodePath("../LinearPath")
+ping_pong = true
+
+[node name="CircularPath" type="Path2D" parent="Hazards" index="3" unique_id=1961943684]
 position = Vector2(232, 303)
 curve = SubResource("Curve2D_mdoq2")
 
-[node name="Static" type="Area2D" parent="Hazards" index="3" unique_id=1144938516]
+[node name="LinearPath" type="Path2D" parent="Hazards" index="4" unique_id=1398345890]
+curve = SubResource("Curve2D_xxj3r")
+
+[node name="Static" type="Area2D" parent="Hazards" index="5" unique_id=1144938516]
 position = Vector2(133, 314)
 collision_layer = 0
 collision_mask = 18

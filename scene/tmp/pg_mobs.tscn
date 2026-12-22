@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://b415r65ebnm2l"]
+
+[ext_resource type="PackedScene" uid="uid://cr0aeh2egnakk" path="res://scene/tmp/playground.tscn" id="1_ahxha"]
+[ext_resource type="PackedScene" uid="uid://cxtq5er0gwmws" path="res://scene/mob.tscn" id="2_8ji75"]
+[ext_resource type="SpriteFrames" uid="uid://b35do1yaxkkm3" path="res://assets/gfx/saw.aseprite" id="3_uo58s"]
+
+[sub_resource type="GDScript" id="GDScript_irc4n"]
+resource_name = "Move"
+script/source = "extends PlatformMovement
+
+@export var dir := 0.0
+
+var dash_press := false
+
+func _physics_process(delta: float) -> void:
+	direction = dir
+	if body.is_on_floor(): jump_delta = 1
+	super._physics_process(delta)
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irc4n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uo58s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ahxha"]
+size = Vector2(160, 16)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_4rfs3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uo58s"]
+size = Vector2(57, 110)
+
+[node name="Playground" unique_id=57314752 instance=ExtResource("1_ahxha")]
+
+[node name="Mobs" type="Node2D" parent="." index="3" unique_id=983717270]
+
+[node name="Mob" parent="Mobs" index="0" unique_id=74542194 instance=ExtResource("2_8ji75")]
+position = Vector2(190, 245)
+collision_layer = 8
+
+[node name="Move" parent="Mobs/Mob" index="0" unique_id=707546032]
+script = SubResource("GDScript_irc4n")
+dir = 1.0
+
+[node name="CollisionShape2D" parent="Mobs/Mob" index="2" unique_id=346589996]
+shape = SubResource("CircleShape2D_irc4n")
+
+[node name="CollisionShape2D" parent="Mobs/Mob/HurtBox" parent_id_path=PackedInt32Array(74542194, 168067579) index="0" unique_id=1136098051]
+shape = SubResource("CircleShape2D_uo58s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Mobs/Mob" index="4" unique_id=1771988048]
+sprite_frames = ExtResource("3_uo58s")
+autoplay = "default"
+
+[node name="Platform" type="StaticBody2D" parent="." index="4" unique_id=470247820]
+position = Vector2(120, 300)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" index="0" unique_id=1202610624]
+position = Vector2(80, 8)
+shape = SubResource("RectangleShape2D_ahxha")
+
+[node name="Sprite2D" type="Sprite2D" parent="Platform" index="1" unique_id=1624703609]
+scale = Vector2(160, 16)
+texture = SubResource("PlaceholderTexture2D_4rfs3")
+centered = false
+
+[node name="Area2D" type="Area2D" parent="." index="5" unique_id=1316815884]
+position = Vector2(320, 320)
+collision_layer = 0
+collision_mask = 10
+gravity_space_override = 3
+gravity_point_center = Vector2(0, -1)
+gravity_direction = Vector2(0, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" index="0" unique_id=549681433]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_uo58s")
+
+[editable path="Mobs/Mob"]

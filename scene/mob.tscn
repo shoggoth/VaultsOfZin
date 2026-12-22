@@ -17,7 +17,6 @@ script = ExtResource("1_rtm52")
 metadata/_custom_type_script = "uid://bhnqbd2tts34m"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=346589996]
-position = Vector2(0, -16)
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=168067579]
 collision_layer = 0

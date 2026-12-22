@@ -9,7 +9,6 @@ normal = Vector2(1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_sfqxb"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_4rfs3"]
-size = Vector2(640, 16)
 
 [node name="Playground" type="Node2D" unique_id=57314752]
 
@@ -35,4 +34,5 @@ shape = SubResource("WorldBoundaryShape2D_sfqxb")
 
 [node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=1464066216]
 position = Vector2(320, 8)
+scale = Vector2(640, 16)
 texture = SubResource("PlaceholderTexture2D_4rfs3")

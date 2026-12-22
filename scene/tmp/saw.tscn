@@ -6,21 +6,25 @@
 resource_name = "Saw"
 script/source = "extends HitBox
 
-@export var speed := 90.0
+@export var speed := 1.0
 @export var path: Path2D = null
+@export var ping_pong := false
 
 var _pf: PathFollow2D
+var _progress := 0.0
 
 func _ready() -> void:
 	if path:
 		_pf = PathFollow2D.new()
 		_pf.progress = 0
+		_pf.loop = !ping_pong
 		path.add_child(_pf)
 	super._ready()
 
 func _process(delta: float) -> void:
 	if _pf: 
-		_pf.progress += delta * speed
+		_progress += delta * (1.0 / speed )
+		_pf.progress_ratio = pingpong(_progress, 1.0) if ping_pong else _progress
 		position = _pf.global_position
 "
 
