@@ -4,8 +4,8 @@
 
 ### TODO
 - Try the export from Aseprite to use with a Sprite2D and AnimationPlayer
+- Follow the clearcode lights tut 
 - Try to make a couple of enemy mobs with just varying graphics
-- Use the new db mechanism for the Health component
 
 ### Done
 - Use the functions to abstract move, jump and crouch. Make inception player and enemy movements. Ref: https://shaggydev.com/2023/11/28/godot-4-advanced-state-machines/
@@ -18,6 +18,7 @@
 - Move the keyboard and the graphics tablet around on the desk so that they are both usable in the same scenario.
 
 ### Oubliette
+- Use the new db mechanism for the Health component
 - Finish transition and make it flexible subclass of scene
 - Movement general 4 direction then subclass for the platform movement.
 

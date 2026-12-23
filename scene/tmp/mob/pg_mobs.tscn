@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://b415r65ebnm2l"]
 
-[ext_resource type="PackedScene" uid="uid://cr0aeh2egnakk" path="res://scene/tmp/playground.tscn" id="1_ahxha"]
-[ext_resource type="PackedScene" uid="uid://cxtq5er0gwmws" path="res://scene/mob.tscn" id="2_8ji75"]
-[ext_resource type="SpriteFrames" uid="uid://b35do1yaxkkm3" path="res://assets/gfx/saw.aseprite" id="3_uo58s"]
+[ext_resource type="PackedScene" uid="uid://cr0aeh2egnakk" path="res://scene/tmp/playground.tscn" id="1_c4p78"]
+[ext_resource type="PackedScene" uid="uid://cxtq5er0gwmws" path="res://scene/mob.tscn" id="2_f2urk"]
+[ext_resource type="PackedScene" uid="uid://l8er44c3sm41" path="res://scene/tmp/mob/nme_orange_robot.tscn" id="2_y5eww"]
+[ext_resource type="SpriteFrames" uid="uid://b35do1yaxkkm3" path="res://assets/gfx/saw.aseprite" id="3_y5eww"]
+[ext_resource type="PackedScene" uid="uid://dg2t8avv8mfjc" path="res://scene/tmp/mob/nme_robot.tscn" id="4_5glml"]
 
 [sub_resource type="GDScript" id="GDScript_irc4n"]
 resource_name = "Move"
@@ -30,27 +32,36 @@ size = Vector2(160, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uo58s"]
 size = Vector2(57, 110)
 
-[node name="Playground" unique_id=57314752 instance=ExtResource("1_ahxha")]
+[node name="Playground" unique_id=57314752 instance=ExtResource("1_c4p78")]
 
 [node name="Mobs" type="Node2D" parent="." index="3" unique_id=983717270]
 
-[node name="Mob" parent="Mobs" index="0" unique_id=74542194 instance=ExtResource("2_8ji75")]
+[node name="Mob" parent="Mobs" index="0" unique_id=74542194 instance=ExtResource("2_y5eww")]
+position = Vector2(251, 273)
+
+[node name="Robot" parent="Mobs" index="1" unique_id=394302077 instance=ExtResource("4_5glml")]
+position = Vector2(320, 124)
+
+[node name="Saw" parent="Mobs" index="2" unique_id=530414376 instance=ExtResource("2_f2urk")]
 position = Vector2(190, 245)
 collision_layer = 8
 
-[node name="Move" parent="Mobs/Mob" index="0" unique_id=707546032]
+[node name="Move" parent="Mobs/Saw" index="0" unique_id=707546032]
 script = SubResource("GDScript_irc4n")
 dir = 1.0
 
-[node name="CollisionShape2D" parent="Mobs/Mob" index="2" unique_id=346589996]
+[node name="CollisionShape2D" parent="Mobs/Saw" index="2" unique_id=346589996]
 shape = SubResource("CircleShape2D_irc4n")
 
-[node name="CollisionShape2D" parent="Mobs/Mob/HurtBox" parent_id_path=PackedInt32Array(74542194, 168067579) index="0" unique_id=1136098051]
+[node name="CollisionShape2D" parent="Mobs/Saw/HurtBox" parent_id_path=PackedInt32Array(530414376, 168067579) index="0" unique_id=1136098051]
 shape = SubResource("CircleShape2D_uo58s")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Mobs/Mob" index="4" unique_id=1771988048]
-sprite_frames = ExtResource("3_uo58s")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Mobs/Saw" index="4" unique_id=1771988048]
+sprite_frames = ExtResource("3_y5eww")
 autoplay = "default"
+
+[node name="Robot2" parent="Mobs" index="3" unique_id=4975005 instance=ExtResource("4_5glml")]
+position = Vector2(250, 173)
 
 [node name="Platform" type="StaticBody2D" parent="." index="4" unique_id=470247820]
 position = Vector2(120, 300)
@@ -77,4 +88,4 @@ gravity_direction = Vector2(0, -1)
 position = Vector2(0, -32)
 shape = SubResource("RectangleShape2D_uo58s")
 
-[editable path="Mobs/Mob"]
+[editable path="Mobs/Saw"]

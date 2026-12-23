@@ -186,9 +186,9 @@ jump={
 "resource_local_to_scene": false,
 "resource_name": "",
 "device": 0,
-"button_index": 2,
+"button_index": 0,
 "pressure": 0.0,
-"pressed": false,
+"pressed": true,
 "script": null
 )]
 }
@@ -215,7 +215,7 @@ dash={
 "resource_local_to_scene": false,
 "resource_name": "",
 "device": 0,
-"button_index": 0,
+"button_index": 1,
 "pressure": 0.0,
 "pressed": true,
 "script": null

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://l8er44c3sm41"]
+
+[ext_resource type="PackedScene" uid="uid://dg2t8avv8mfjc" path="res://scene/tmp/mob/nme_robot.tscn" id="1_q5deb"]
+[ext_resource type="Texture2D" uid="uid://cjghjxlwsubkx" path="res://assets/gfx/robotAnim2.aseprite" id="2_0nwnh"]
+
+[node name="Mob" unique_id=74542194 instance=ExtResource("1_q5deb")]
+
+[node name="RobotAnim" parent="." index="4" unique_id=1924607285]
+texture = ExtResource("2_0nwnh")
