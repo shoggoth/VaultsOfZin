@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://j2parl1jc3fv"]
+
+[ext_resource type="Theme" uid="uid://bkwpaaugviner" path="res://assets/theme/main.theme" id="1_d2nfy"]
+[ext_resource type="PackedScene" uid="uid://6imdtyejgqm2" path="res://scene/playground.tscn" id="1_y3acl"]
+[ext_resource type="SpriteFrames" uid="uid://bdx2t6765iinu" path="res://assets/gfx/title_logo.aseprite" id="3_uf8b3"]
+
+[sub_resource type="GDScript" id="GDScript_v1se6"]
+resource_name = "TitleMain"
+script/source = "extends Control
+
+@export var focused_button: Button
+
+func _ready() -> void:
+	$MainMenu/LoadGame.disabled = !SaveGame.exists()
+	if focused_button: focused_button.grab_focus()
+	Game.sound.setup_button_sounds($MainMenu)
+	#Game.sound.play_music(preload(\"uid://dv2xaruhg1xm2\"))
+
+func _on_new_game_pressed() -> void:
+	Game.transition_to_scene(SaveGame.START_SCENE, func(scn: Node) -> void: Game.warp_player_to(scn.find_child(\"PlayerSpawn\").global_position, Vector2.ZERO, scn))
+
+func _on_load_game_pressed() -> void:
+	Game.load()
+"
+
+[sub_resource type="GDScript" id="GDScript_uf8b3"]
+script/source = "extends Control
+
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+
+func _ready() -> void:
+	# NOTE: The Aseprite exporter has correctly set the repeat to 1 on the intro animation and the loop on the cycle animation.
+	await animated_sprite_2d.animation_finished
+	animated_sprite_2d.play(\"cycle\")
+"
+
+[node name="TitleMain" type="Control" unique_id=1452044528 node_paths=PackedStringArray("focused_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_d2nfy")
+script = SubResource("GDScript_v1se6")
+focused_button = NodePath("MainMenu/LoadGame")
+
+[node name="BG" parent="." unique_id=286012131 instance=ExtResource("1_y3acl")]
+modulate = Color(0.50328827, 0.50328827, 0.50328827, 1)
+
+[node name="MainMenu" type="VBoxContainer" parent="." unique_id=1008930215]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Logo" type="Control" parent="MainMenu" unique_id=698060876]
+custom_minimum_size = Vector2(240, 128)
+clip_contents = true
+layout_mode = 2
+script = SubResource("GDScript_uf8b3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="MainMenu/Logo" unique_id=518196876]
+sprite_frames = ExtResource("3_uf8b3")
+animation = &"intro"
+autoplay = "intro"
+centered = false
+
+[node name="Spacer" type="Control" parent="MainMenu" unique_id=1096570970]
+layout_mode = 2
+
+[node name="NewGame" type="Button" parent="MainMenu" unique_id=2103323911]
+layout_mode = 2
+text = "New Game"
+
+[node name="LoadGame" type="Button" parent="MainMenu" unique_id=1680839842]
+layout_mode = 2
+text = "Load Game
+"
+
+[connection signal="pressed" from="MainMenu/NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="MainMenu/LoadGame" to="." method="_on_load_game_pressed"]

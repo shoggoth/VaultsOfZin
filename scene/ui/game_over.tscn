@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://7n7myov42vqe"]
+
+[ext_resource type="Theme" uid="uid://bkwpaaugviner" path="res://ass/thm/main_menu.theme" id="1_bpk2r"]
+
+[sub_resource type="GDScript" id="GDScript_pioif"]
+resource_name = "GameOverMenu"
+script/source = "extends Node
+
+@export var fade_in_time := 2.3
+@export var load_save_game := false
+
+@onready var control: Control = $Control
+
+func _ready() -> void:
+	var tween = create_tween()
+	control.modulate.a = 0.0
+	tween.tween_property(control, \"modulate:a\", 1.0, fade_in_time).set_ease(Tween.EASE_IN)
+	Game.sound.play_music(null)
+	Game.sound.setup_button_sounds($Control)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(\"pause\"):
+		get_viewport().set_input_as_handled()
+		if load_save_game: Game.load()
+		else: Game.goto_title_screen()
+		queue_free()
+"
+
+[node name="GameOver" type="CanvasLayer" unique_id=386241919]
+process_mode = 2
+script = SubResource("GDScript_pioif")
+load_save_game = true
+
+[node name="Control" type="Control" parent="." unique_id=1942825609]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_bpk2r")
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1520376354]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="Label" type="Label" parent="Control" unique_id=552859582]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Game Over"

@@ -3,6 +3,10 @@
 ## A Lovecraft themed platformer
 
 ### TODO
+- Put in the title, options and pause screens
+- Put some music in
+- Add the Savegame back in with some global hotkeys for the debugging
+- Add the transition wait but make it optional
 - Follow the clearcode lights tut 
 
 ### Done

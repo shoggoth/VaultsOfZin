@@ -24,6 +24,7 @@ signal input_hint_changed(hint: StringName)
 @warning_ignore_restore(\"unused_signal\")
 
 @export_file(\"*.tscn\") var title_screen: String
+@export_file(\"*.tscn\") var pause_screen: String
 @export_file(\"*.tscn\") var game_over_screen: String
 @export var frame_delay_count := 2						# HACK: Address this overlap issue https://github.com/godotengine/godot/issues/61584 https://github.com/godotengine/godot/issues/18748
 
@@ -442,6 +443,9 @@ func _on_text_submitted(command: String) -> void:
 [node name="Game" type="Node" unique_id=1306334215]
 process_mode = 3
 script = SubResource("GDScript_7k0g7")
+title_screen = "uid://j2parl1jc3fv"
+pause_screen = "uid://djrgrv1c3mska"
+game_over_screen = "uid://7n7myov42vqe"
 
 [node name="BackgroundLoader" type="Node" parent="." unique_id=1661168475]
 script = ExtResource("1_rtoou")

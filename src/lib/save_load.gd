@@ -3,7 +3,7 @@ class_name SaveGame extends Resource
 enum PlayerAbilities { DASH, DOUBLE_JUMP, BALL, SLAM }
 
 const SAVE_PATH_FORMAT = "user://SaveGame-%d.tres"
-const START_SCENE = "uid://dokfihh3k5xi"
+const START_SCENE = "res://scene/playground.tscn"
 
 @export_file("*.tscn") var scene_path := START_SCENE
 @export var discovered_areas := [START_SCENE]

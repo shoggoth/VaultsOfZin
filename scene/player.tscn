@@ -59,6 +59,21 @@ func draw_debug_markers(from: String, to: String) -> void:
 #endregion
 "
 
+[sub_resource type="GDScript" id="GDScript_pt2d2"]
+resource_name = "Action"
+script/source = "extends Node
+
+func do_pause() -> void:
+	get_tree().paused = true
+	var pm : Node = load(Game.pause_screen).instantiate()
+	get_tree().root.add_child(pm)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(\"pause\"):
+		get_viewport().set_input_as_handled()
+		do_pause()
+"
+
 [sub_resource type="GDScript" id="GDScript_fvtld"]
 script/source = "extends Camera2D
 # TODO: test reset_smoothing on scene transition https://www.youtube.com/watch?v=ZvvdWRqcwmE
@@ -90,7 +105,6 @@ size = Vector2(8, 32)
 
 [node name="Player" unique_id=74542194 instance=ExtResource("1_xo3ru")]
 collision_layer = 2
-collision_mask = 5
 
 [node name="Move" parent="." index="0" unique_id=707546032]
 script = SubResource("GDScript_0a0b6")
@@ -98,17 +112,20 @@ character_def = null
 debug_jumps = true
 debug_state_changes = false
 
-[node name="Camera2D" type="Camera2D" parent="." index="2" unique_id=1539861713]
+[node name="Action" type="Node" parent="." index="2" unique_id=184989652]
+script = SubResource("GDScript_pt2d2")
+
+[node name="Camera2D" type="Camera2D" parent="." index="3" unique_id=1539861713]
 process_callback = 0
 script = SubResource("GDScript_fvtld")
 
-[node name="Graphics" parent="." index="3" unique_id=532616097 instance=ExtResource("1_fvtld")]
+[node name="Graphics" parent="." index="4" unique_id=532616097 instance=ExtResource("1_fvtld")]
 
-[node name="CollisionShape2D" parent="." index="4" unique_id=346589996]
+[node name="CollisionShape2D" parent="." index="5" unique_id=346589996]
 position = Vector2(0, -16)
 shape = SubResource("CapsuleShape2D_hjaqi")
 
-[node name="HurtBox" parent="." index="5" unique_id=168067579]
+[node name="HurtBox" parent="." index="6" unique_id=168067579]
 collision_layer = 2
 
 [node name="CollisionShape2D" parent="HurtBox" index="0" unique_id=1136098051]

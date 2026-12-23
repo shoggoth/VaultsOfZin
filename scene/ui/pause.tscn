@@ -1,0 +1,263 @@
+[gd_scene format=3 uid="uid://djrgrv1c3mska"]
+
+[ext_resource type="Theme" uid="uid://bkwpaaugviner" path="res://assets/theme/main.theme" id="2_j4v0t"]
+[ext_resource type="FontFile" uid="uid://cuwnmqt1nujgy" path="res://assets/font/alagard.ttf" id="3_0uu0b"]
+
+[sub_resource type="GDScript" id="GDScript_j4v0t"]
+resource_name = "PauseMenu"
+script/source = "extends Node
+
+func _ready() -> void:
+	Game.sound.setup_button_sounds($Control)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(\"pause\"):
+		get_viewport().set_input_as_handled()
+		get_tree().paused = false
+		queue_free()
+
+func _on_quit_pressed() -> void:
+	Game.goto_title_screen()
+	queue_free()
+"
+
+[sub_resource type="FontVariation" id="FontVariation_v0l4g"]
+base_font = ExtResource("3_0uu0b")
+spacing_glyph = 6
+
+[sub_resource type="GDScript" id="GDScript_0uu0b"]
+resource_name = "Settings"
+script/source = "extends Control
+
+# TODO: Save these and other values to the game config
+# TODO: Play an SFX at the player position
+
+enum { UI = Sound.BusID.UI, MUSIC = Sound.BusID.MUSIC, SFX = Sound.BusID.SFX }
+
+@onready var ui_slider: HSlider = %UISlider
+@onready var music_slider: HSlider = %MusicSlider
+@onready var sfx_slider: HSlider = %SFXSlider
+
+@onready var debounce_timer: Timer = $DebounceTimer
+
+func _ready() -> void:
+	ui_slider.value = AudioServer.get_bus_volume_linear(UI)
+	music_slider.value = AudioServer.get_bus_volume_linear(MUSIC)
+	sfx_slider.value = AudioServer.get_bus_volume_linear(SFX)
+
+	ui_slider.value_changed.connect(_on_slider_value_changed.bind(UI))
+	music_slider.value_changed.connect(_on_slider_value_changed.bind(MUSIC))
+	sfx_slider.value_changed.connect(_on_slider_value_changed.bind(SFX))
+
+	ui_slider.value_changed.connect(func(_value: float) -> void:
+		if debounce_timer.is_stopped():
+			Game.sound.play_ui_sound(\"select\")
+			debounce_timer.start()
+		)
+	sfx_slider.value_changed.connect(func(_value: float) -> void:
+		if debounce_timer.is_stopped():
+			Game.sound.play_sfx(preload(\"res://assets/sfx/ui/success.wav\"), Vector2.ZERO)
+			debounce_timer.start()
+		)
+
+func _exit_tree() -> void:
+	_save_to_config()
+
+func _on_slider_value_changed(value: float, bus_id: int) -> void:
+	AudioServer.set_bus_volume_linear(bus_id, value)
+
+func _save_to_config() -> void:
+	var config_file := ConfigFile.new()
+	config_file.load(Game.CONFIG_PATH)
+	config_file.set_value(\"Audio\", \"ui_volume\", AudioServer.get_bus_volume_linear(UI))
+	config_file.set_value(\"Audio\", \"music_volume\", AudioServer.get_bus_volume_linear(MUSIC))
+	config_file.set_value(\"Audio\", \"sfx_volume\", AudioServer.get_bus_volume_linear(SFX))
+	config_file.save(Game.CONFIG_PATH)
+"
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1382580911]
+process_mode = 2
+script = SubResource("GDScript_j4v0t")
+
+[node name="Control" type="Control" parent="." unique_id=775056177]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_j4v0t")
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1255160194]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="Quit" type="Button" parent="Control" unique_id=1817831288]
+layout_mode = 0
+offset_left = 425.0
+offset_top = 11.0
+offset_right = 468.0
+offset_bottom = 34.0
+text = "Quit"
+
+[node name="Label" type="Label" parent="Control" unique_id=372741964]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -29.0
+offset_right = 29.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.44738787, 0.18883584, 0.14278199, 1)
+theme_override_fonts/font = SubResource("FontVariation_v0l4g")
+text = "PAUSED"
+
+[node name="TabContainer" type="TabContainer" parent="Control" unique_id=595008836]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+current_tab = 2
+
+[node name="Abilities" type="Control" parent="Control/TabContainer" unique_id=1875986692]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Button" type="Button" parent="Control/TabContainer/Abilities" unique_id=1502855940]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Test Audio
+"
+
+[node name="Button2" type="Button" parent="Control/TabContainer/Abilities" unique_id=1568045515]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 62.0
+offset_right = 133.0
+offset_bottom = 85.0
+text = "Test Audio
+"
+
+[node name="Map" type="Control" parent="Control/TabContainer" unique_id=1053267392]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Forest" type="Control" parent="Control/TabContainer/Map" unique_id=418580000]
+modulate = Color(0.3269797, 0.5098648, 0.2901403, 1)
+custom_minimum_size = Vector2(12, 6)
+anchors_preset = 0
+offset_left = 147.0
+offset_top = 53.0
+offset_right = 225.0
+offset_bottom = 67.0
+
+[node name="Dungeon" type="Control" parent="Control/TabContainer/Map" unique_id=1427856482]
+modulate = Color(0.3372549, 0.5568628, 0.6313726, 1)
+custom_minimum_size = Vector2(12, 6)
+anchors_preset = 0
+offset_left = 234.0
+offset_top = 52.0
+offset_right = 270.0
+offset_bottom = 69.0
+
+[node name="Save" type="Control" parent="Control/TabContainer/Map" unique_id=1810700187]
+modulate = Color(0.9490196, 0.50980395, 0.7254902, 1)
+custom_minimum_size = Vector2(12, 6)
+anchors_preset = 0
+offset_left = 189.0
+offset_top = 101.0
+offset_right = 213.0
+offset_bottom = 115.0
+
+[node name="Settings" type="Control" parent="Control/TabContainer" unique_id=36972543]
+layout_mode = 2
+script = SubResource("GDScript_0uu0b")
+metadata/_tab_index = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/TabContainer/Settings" unique_id=331339747]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/TabContainer/Settings/MarginContainer" unique_id=41694634]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Control/TabContainer/Settings/MarginContainer/VBoxContainer" unique_id=531756599]
+layout_mode = 2
+text = "Audio Levels"
+
+[node name="Music" type="HBoxContainer" parent="Control/TabContainer/Settings/MarginContainer/VBoxContainer" unique_id=5427699]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/TabContainer/Settings/MarginContainer/VBoxContainer/Music" unique_id=1977824391]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="Control/TabContainer/Settings/MarginContainer/VBoxContainer/Music" unique_id=379484312]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.01
+value = 0.7
+
+[node name="UI" type="HBoxContainer" parent="Control/TabContainer/Settings/MarginContainer/VBoxContainer" unique_id=497909029]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/TabContainer/Settings/MarginContainer/VBoxContainer/UI" unique_id=1041643805]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "UI"
+
+[node name="UISlider" type="HSlider" parent="Control/TabContainer/Settings/MarginContainer/VBoxContainer/UI" unique_id=1278820471]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.01
+value = 0.7
+
+[node name="SFX" type="HBoxContainer" parent="Control/TabContainer/Settings/MarginContainer/VBoxContainer" unique_id=1616027688]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/TabContainer/Settings/MarginContainer/VBoxContainer/SFX" unique_id=858963976]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "SFX"
+
+[node name="SFXSlider" type="HSlider" parent="Control/TabContainer/Settings/MarginContainer/VBoxContainer/SFX" unique_id=753483514]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.01
+value = 0.7
+
+[node name="DebounceTimer" type="Timer" parent="Control/TabContainer/Settings" unique_id=551863725]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="pressed" from="Control/Quit" to="." method="_on_quit_pressed"]
