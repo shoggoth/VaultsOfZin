@@ -1,7 +1,8 @@
-[gd_scene format=3 uid="uid://cr0aeh2egnakk"]
+[gd_scene format=3 uid="uid://6imdtyejgqm2"]
 
-[ext_resource type="Script" uid="uid://x8gsqaksk7va" path="res://src/lib/level_bounds.gd" id="1_lj4ca"]
-[ext_resource type="Script" uid="uid://vcnd3fq4nkid" path="res://src/portal.gd" id="3_clejj"]
+[ext_resource type="Script" uid="uid://x8gsqaksk7va" path="res://src/lib/level_bounds.gd" id="1_ssnbu"]
+[ext_resource type="Script" uid="uid://vcnd3fq4nkid" path="res://src/portal.gd" id="2_2ob5w"]
+[ext_resource type="PackedScene" uid="uid://d3100udtcxrdq" path="res://scene/player_spawn.tscn" id="3_2ob5w"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4rfs3"]
 normal = Vector2(1, 0)
@@ -14,12 +15,12 @@ normal = Vector2(1, 0)
 
 [node name="LevelBounds" type="Node2D" parent="." unique_id=407588206]
 z_index = 256
-script = ExtResource("1_lj4ca")
+script = ExtResource("1_ssnbu")
 metadata/_custom_type_script = "uid://x8gsqaksk7va"
 
 [node name="LeftPortal" type="Area2D" parent="." unique_id=1739408916]
 monitorable = false
-script = ExtResource("3_clejj")
+script = ExtResource("2_2ob5w")
 metadata/_custom_type_script = "uid://vcnd3fq4nkid"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftPortal" unique_id=1959333157]
@@ -36,3 +37,6 @@ shape = SubResource("WorldBoundaryShape2D_sfqxb")
 position = Vector2(320, 8)
 scale = Vector2(640, 16)
 texture = SubResource("PlaceholderTexture2D_4rfs3")
+
+[node name="PlayerSpawn" parent="." unique_id=66804046 instance=ExtResource("3_2ob5w")]
+position = Vector2(48, 276)

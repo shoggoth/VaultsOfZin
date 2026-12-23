@@ -3,11 +3,11 @@
 ## A Lovecraft themed platformer
 
 ### TODO
-- Try the export from Aseprite to use with a Sprite2D and AnimationPlayer
 - Follow the clearcode lights tut 
-- Try to make a couple of enemy mobs with just varying graphics
 
 ### Done
+- Try to make a couple of enemy mobs with just varying graphics
+- Try the export from Aseprite to use with a Sprite2D and AnimationPlayer
 - Use the functions to abstract move, jump and crouch. Make inception player and enemy movements. Ref: https://shaggydev.com/2023/11/28/godot-4-advanced-state-machines/
 - Rename Transition to Portal and test
 - Use the path to make a patrolling enemy
