@@ -72,6 +72,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(\"pause\"):
 		get_viewport().set_input_as_handled()
 		do_pause()
+	# TODO: Remove this
+	if event.is_action_pressed(\"save\"):
+		Game.game_over()
 "
 
 [sub_resource type="GDScript" id="GDScript_fvtld"]

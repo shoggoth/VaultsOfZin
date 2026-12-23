@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://7n7myov42vqe"]
 
-[ext_resource type="Theme" uid="uid://bkwpaaugviner" path="res://ass/thm/main_menu.theme" id="1_bpk2r"]
+[ext_resource type="Theme" uid="uid://bkwpaaugviner" path="res://assets/theme/main.theme" id="1_bpk2r"]
 
 [sub_resource type="GDScript" id="GDScript_pioif"]
 resource_name = "GameOverMenu"
@@ -12,7 +12,7 @@ script/source = "extends Node
 @onready var control: Control = $Control
 
 func _ready() -> void:
-	var tween = create_tween()
+	var tween := create_tween()
 	control.modulate.a = 0.0
 	tween.tween_property(control, \"modulate:a\", 1.0, fade_in_time).set_ease(Tween.EASE_IN)
 	Game.sound.play_music(null)
@@ -21,7 +21,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(\"pause\"):
 		get_viewport().set_input_as_handled()
-		if load_save_game: Game.load()
+		if load_save_game && SaveGame.exists(): Game.load()
 		else: Game.goto_title_screen()
 		queue_free()
 "
