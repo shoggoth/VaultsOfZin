@@ -454,24 +454,32 @@ script = ExtResource("1_rtoou")
 script = ExtResource("2_st10w")
 
 [node name="Music" type="AudioStreamPlayer" parent="Sound" unique_id=878974074]
+bus = &"Music"
 
 [node name="Music2" type="AudioStreamPlayer" parent="Sound" unique_id=163257854]
+bus = &"Music"
 
 [node name="UI" type="AudioStreamPlayer" parent="Sound" unique_id=366063359]
 stream = SubResource("AudioStreamPolyphonic_rtoou")
+bus = &"UI"
 
 [node name="SFXPool" type="Node" parent="Sound" unique_id=1478679744]
 script = SubResource("GDScript_st10w")
 
 [node name="0" type="AudioStreamPlayer2D" parent="Sound/SFXPool" unique_id=717118119]
+bus = &"SFX"
 
 [node name="1" type="AudioStreamPlayer2D" parent="Sound/SFXPool" unique_id=1830747491]
+bus = &"SFX"
 
 [node name="2" type="AudioStreamPlayer2D" parent="Sound/SFXPool" unique_id=773832334]
+bus = &"SFX"
 
 [node name="3" type="AudioStreamPlayer2D" parent="Sound/SFXPool" unique_id=678945835]
+bus = &"SFX"
 
 [node name="4" type="AudioStreamPlayer2D" parent="Sound/SFXPool" unique_id=1430143178]
+bus = &"SFX"
 
 [node name="VFX" type="Node2D" parent="." unique_id=306826684]
 script = ExtResource("3_1224e")

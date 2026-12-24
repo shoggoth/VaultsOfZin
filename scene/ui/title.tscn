@@ -14,7 +14,7 @@ func _ready() -> void:
 	$MainMenu/LoadGame.disabled = !SaveGame.exists()
 	if focused_button: focused_button.grab_focus()
 	Game.sound.setup_button_sounds($MainMenu)
-	#Game.sound.play_music(preload(\"uid://dv2xaruhg1xm2\"))
+	Game.sound.play_music(preload(\"res://assets/sfx/music/title.mp3\"))
 
 func _on_new_game_pressed() -> void:
 	Game.transition_to_scene(SaveGame.START_SCENE, func(scn: Node) -> void: Game.warp_player_to(scn.find_child(\"PlayerSpawn\").global_position, Vector2.ZERO, scn))

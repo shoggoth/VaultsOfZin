@@ -3,13 +3,15 @@
 ## A Lovecraft themed platformer
 
 ### TODO
-- Put in the title, options and pause screens
-- Put some music in
 - Add the Savegame back in with some global hotkeys for the debugging
+- Don't focus the load button on the title screen if there are no save games
+- THe bug we are seeing could be something to do with the player reparenting, try a scene that has no player and see if the bug goes away.
 - Add the transition wait but make it optional
 - Follow the clearcode lights tut 
 
 ### Done
+- Put some music in
+- Put in the title, options and pause screens
 - Try to make a couple of enemy mobs with just varying graphics
 - Try the export from Aseprite to use with a Sprite2D and AnimationPlayer
 - Use the functions to abstract move, jump and crouch. Make inception player and enemy movements. Ref: https://shaggydev.com/2023/11/28/godot-4-advanced-state-machines/
