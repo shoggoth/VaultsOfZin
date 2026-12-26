@@ -5,11 +5,11 @@
 ### TODO
 - Add the Savegame back in with some global hotkeys for the debugging
 - Don't focus the load button on the title screen if there are no save games
-- THe bug we are seeing could be something to do with the player reparenting, try a scene that has no player and see if the bug goes away.
 - Add the transition wait but make it optional
 - Follow the clearcode lights tut 
 
 ### Done
+- THe bug we are seeing could be something to do with the player reparenting, try a scene that has no player and see if the bug goes away.
 - Put some music in
 - Put in the title, options and pause screens
 - Try to make a couple of enemy mobs with just varying graphics
@@ -29,5 +29,7 @@
 - Movement general 4 direction then subclass for the platform movement.
 
 ### Reference
+- https://huggingface.co/spaces/tomaarsen/pixel-art-atlas-search
+- https://www.youtube.com/watch?v=rwAXeJ9kjZ0
 
 ### Notes

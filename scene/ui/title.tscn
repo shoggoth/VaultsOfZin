@@ -8,11 +8,13 @@
 resource_name = "TitleMain"
 script/source = "extends Control
 
-@export var focused_button: Button
+@onready var new_game: Button = $MainMenu/NewGame
+@onready var load_game: Button = $MainMenu/LoadGame
 
 func _ready() -> void:
-	$MainMenu/LoadGame.disabled = !SaveGame.exists()
-	if focused_button: focused_button.grab_focus()
+	var sg := SaveGame.exists()
+	$MainMenu/LoadGame.disabled = !sg
+	(load_game if sg else new_game).grab_focus.call_deferred()	# If not deferred, an error is logged: https://github.com/godotengine/godot/issues/70910
 	Game.sound.setup_button_sounds($MainMenu)
 	Game.sound.play_music(preload(\"res://assets/sfx/music/title.mp3\"))
 
@@ -34,7 +36,7 @@ func _ready() -> void:
 	animated_sprite_2d.play(\"cycle\")
 "
 
-[node name="TitleMain" type="Control" unique_id=1452044528 node_paths=PackedStringArray("focused_button")]
+[node name="TitleMain" type="Control" unique_id=1452044528]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -43,7 +45,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_d2nfy")
 script = SubResource("GDScript_v1se6")
-focused_button = NodePath("MainMenu/LoadGame")
 
 [node name="BG" parent="." unique_id=286012131 instance=ExtResource("1_y3acl")]
 modulate = Color(0.50328827, 0.50328827, 0.50328827, 1)
