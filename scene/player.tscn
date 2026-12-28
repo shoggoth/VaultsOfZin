@@ -73,8 +73,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		do_pause()
 	# TODO: Remove this
-	if event.is_action_pressed(\"save\"):
-		Game.game_over()
+	elif event.is_action_pressed(\"save\"):
+		SaveGame.new().save()
+	elif event.is_action_pressed(\"load\"):
+		Game.load()
+
+#func _save_game(player: CharacterBody2D, slot: int = 0) -> void:
+#	var sg = SaveGame.load(slot) as SaveGame
+#	sg.database = Game.database
+#	var health = Health.find(player)
+#	if heal_player: health.heal()
+#	sg.database.player_health_data = health.data
+#	sg.database.player_pos = player.global_position
+#	sg.scene_path = get_tree().current_scene.scene_file_path
+#	sg.save(slot)
 "
 
 [sub_resource type="GDScript" id="GDScript_fvtld"]
