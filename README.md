@@ -3,12 +3,12 @@
 ## A Lovecraft themed platformer
 
 ### TODO
-- Revisit the object pool
 - Add the Savegame back in with some global hotkeys for the debugging
 - Follow the clearcode lights tut 
 - Add the transition wait but make it optional
 
 ### Done
+- Revisit the object pool
 - Don't focus the load button on the title screen if there are no save games
 - THe bug we are seeing could be something to do with the player reparenting, try a scene that has no player and see if the bug goes away.
 - Put some music in
