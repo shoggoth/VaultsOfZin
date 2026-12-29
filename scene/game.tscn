@@ -13,14 +13,15 @@ script/source = "extends Node
 # NOTE: Single player game
 
 const PLAYER_SCENE = preload(\"res://scene/player.tscn\")
+const START_SCENE = \"res://scene/playground.tscn\"
 const CONFIG_PATH = \"user://Settings.cfg\"
+const UTILS = preload(\"res://src/lib/utils.gd\")
 
 # Signal bus. Is it a pattern or an anti-pattern? Depends who you ask.
 @warning_ignore_start(\"unused_signal\")
 signal game_is_over
 signal scene_transitioned
 signal shake_camera(strength: float)
-signal input_hint_changed(hint: StringName)
 @warning_ignore_restore(\"unused_signal\")
 
 @export_file(\"*.tscn\") var title_screen: String
@@ -32,7 +33,6 @@ signal input_hint_changed(hint: StringName)
 @onready var sound: Sound = $Sound
 
 var player: CharacterBody2D = PLAYER_SCENE.instantiate()
-var database: Dictionary = {}
 
 func game_over() -> void:
 	game_is_over.emit()
@@ -41,12 +41,18 @@ func game_over() -> void:
 	get_tree().root.add_child(gom)
 
 func load(slot: int = 0) -> void:
-	var save_game := SaveGame.load(slot) as SaveGame
-	database = save_game.database
-	var health := player.find_child(\"Health\") as Health
-	health.data = database.player_health_data
-	transition_to_scene(save_game.scene_path, func(scn: Node) -> void: warp_player_to(database.player_pos, Vector2.ZERO, scn))
+	var db := (SaveGame.load(slot) as SaveGame).db
+	(player.find_child(\"Health\") as Health).db = db.player_health_db
+	transition_to_scene(db.scene_path, func(scn: Node) -> void: warp_player_to(db.player_pos, Vector2.ZERO, scn))
 	get_tree().paused = false
+
+func save() -> void:
+	var sg := SaveGame.load()
+	var db := sg.db
+	db.player_pos = player.global_position
+	db.player_health_db = (player.find_child(\"Health\") as Health).db
+	db.scene_path = get_tree().current_scene.scene_file_path
+	sg.save()
 
 func goto_title_screen() -> void:
 	if player.get_parent(): player.get_parent().remove_child(player)

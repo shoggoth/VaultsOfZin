@@ -1,14 +1,9 @@
 class_name SaveGame extends Resource
 
-enum PlayerAbilities { DASH, DOUBLE_JUMP, BALL, SLAM }
-
 const SAVE_PATH_FORMAT = "user://SaveGame-%d.tres"
-const START_SCENE = "res://scene/playground.tscn"
 
-@export_file("*.tscn") var scene_path := START_SCENE
-@export var discovered_areas := [START_SCENE]
-@export var database := {}								# TODO: use func get_or_add for this dict's values
-@export var player_abilities: Array[PlayerAbilities] 	# TODO: Move this to the database
+var db: Dictionary:
+	get: return Game.UTILS.db(self)
 
 static func exists(slot: int = 0) -> bool:
 	return ResourceLoader.exists(SAVE_PATH_FORMAT % slot)

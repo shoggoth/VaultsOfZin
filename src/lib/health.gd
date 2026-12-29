@@ -30,7 +30,7 @@ const MAX_HEALTH = 32.0
 @export_group("Invincibility")
 @export var invincibility_time: float = 0
 
-var data : Dictionary:
+var db : Dictionary:
 	get:
 		return { lives = lives, max_health = max_health, health = health }
 	set(value):

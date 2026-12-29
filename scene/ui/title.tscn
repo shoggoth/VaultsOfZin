@@ -19,7 +19,7 @@ func _ready() -> void:
 	Game.sound.play_music(preload(\"res://assets/sfx/music/title.mp3\"))
 
 func _on_new_game_pressed() -> void:
-	Game.transition_to_scene(SaveGame.START_SCENE, func(scn: Node) -> void: Game.warp_player_to(scn.find_child(\"PlayerSpawn\").global_position, Vector2.ZERO, scn))
+	Game.transition_to_scene(Game.START_SCENE, func(scn: Node) -> void: Game.warp_player_to(scn.find_child(\"PlayerSpawn\").global_position, Vector2.ZERO, scn))
 
 func _on_load_game_pressed() -> void:
 	Game.load()
