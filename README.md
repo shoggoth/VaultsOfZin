@@ -4,6 +4,7 @@
 
 ### TODO
 - Follow the clearcode lights tut 
+- Make some tile graphics and a level template
 - Add the transition wait but make it optional
 
 ### Done
